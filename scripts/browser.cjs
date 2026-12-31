@@ -2,7 +2,11 @@ const { chromium } = require("playwright"),
   assert = require("node:assert/strict");
 (async () => {
   const b = await chromium.launch(
-    process.platform === "win32" ? { channel: "msedge" } : {},
+    process.env.BROWSER_CHANNEL
+      ? { channel: process.env.BROWSER_CHANNEL }
+      : process.platform === "win32"
+        ? { channel: "msedge" }
+        : {},
   );
   try {
     const id = "browser-" + Date.now(),
