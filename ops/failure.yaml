@@ -1,0 +1,3 @@
+services:
+  east:
+    image: umbra:rejected-241812

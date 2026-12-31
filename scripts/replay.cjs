@@ -1,28 +1,32 @@
-const fs = require("node:fs");
-const { opening, decide, view } = require("../dist/night");
-const file = process.argv[2];
-if (!file) throw Error("Pass an exported journal path");
-const rows = JSON.parse(fs.readFileSync(file, "utf8"));
-const cut = Number(process.argv[3] ?? rows.length);
-if (!Number.isInteger(cut) || cut < 0 || cut > rows.length)
-  throw Error("Unknown decision");
-let state = opening();
-for (const event of rows.slice(0, cut)) {
-  if (event.version !== state.version + 1) throw Error("Unexpected sequence");
-  state = decide(state, event.command, event.actor);
+const assert = require("node:assert/strict"),
+  { decide, view, opening, validatePayload } = require("../dist/night");
+const data = JSON.parse(require("fs").readFileSync(process.argv[2])),
+  events = data.events || data,
+  n = Number(process.argv[3] ?? events.length);
+assert(Number.isInteger(n) && n >= 0 && n <= events.length);
+const { world, model, release } = events[0]?.snapshot || data.publication;
+let state = { ...opening(), world, model, release };
+const plain = (x) => JSON.parse(JSON.stringify(x));
+for (let i = 0; i < n; i++) {
+  const e = events[i];
+  try {
+    assert.equal(e.version, i + 1);
+    assert.equal(e.key, e.command.key);
+    validatePayload(e.command, e.actor);
+    state = decide(state, e.command, e.actor);
+    assert.deepEqual(plain(state), e.snapshot);
+  } catch (err) {
+    throw Error(
+      "First divergence at v" + (i + 1) + " " + err.message.slice(0, 200),
+    );
+  }
 }
-const v = view(state);
+const result = view(state);
+if (n === events.length && data.publication)
+  assert.deepEqual(plain(result), data.publication);
 console.log(
-  JSON.stringify(
-    {
-      campaign: rows[0]?.campaign,
-      version: v.version,
-      phase: v.phase,
-      sites: v.sites,
-      reports: v.reports,
-      posterior: v.posterior,
-    },
-    null,
-    2,
-  ),
+  result.phase,
+  n,
+  result.verdict,
+  result.posterior.map((h) => [h.id, h.p]),
 );

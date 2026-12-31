@@ -26,7 +26,7 @@ import { hostname } from "node:os";
 import { collectDefaultMetrics, register, Histogram } from "prom-client";
 import { init, db, Ledger } from "./store";
 import { Command, Login } from "./night";
-import { sky, chord, probability, model, search, evaluate } from "./sky";
+import { read, sky, chord, probability, model, search, evaluate } from "./sky";
 const secret = process.env.JWT_SECRET || randomBytes(48).toString("hex");
 if (
   process.env.DATABASE_URL &&
@@ -72,7 +72,11 @@ class Session {
 class Public {
   @Get("health") async health() {
     await db.query("SELECT 1");
-    return { ok: true, node: hostname() };
+    return {
+      release: process.env.RELEASE || "241812-v2",
+      ok: true,
+      node: hostname(),
+    };
   }
   @Get("metrics")
   @Header("Content-Type", "text/plain; version=0.0.4")
@@ -96,25 +100,43 @@ class Public {
 @UseGuards(Session)
 class ConsoleApi {
   constructor(private readonly ledger: Ledger) {}
-  @Get("sky") catalogue() {
+  @Get("archive") archive() {
+    return read("nights").filter((r: any) => r.night > 90);
+  }
+  private async inputs(
+    id?: string,
+  ): Promise<{ world: typeof sky; model: typeof model }> {
+    if (id === undefined) return { world: sky, model };
+    if (!/^[a-z0-9-]{1,40}$/.test(id))
+      throw new BadRequestException("Invalid campaign");
+    return this.ledger.read(id);
+  }
+  @Get("sky") async catalogue(@Query("campaign") id?: string) {
+    const { world: sky, model } = await this.inputs(id);
     return {
       ...sky,
       model,
       stations: sky.stations.map((s) => ({
         ...s,
-        p: probability(s),
+        p: probability(s, model),
         predictions: sky.hypotheses.map((h) => chord(s, h, sky.speed)),
       })),
     };
   }
-  @Get("search") solve(@Query("exclude") exclude = "") {
-    return search(sky, exclude.split(","));
+  @Get("search") async solve(
+    @Query("campaign") id: string,
+    @Query("exclude") exclude = "",
+  ) {
+    const { world, model } = await this.inputs(id);
+    return search(world, exclude.split(","), model);
   }
-  @Get("compare") plans(
+  @Get("compare") async plans(
+    @Query("campaign") id: string,
     @Query("exclude") exclude = "",
     @Query("extra") extra = "0",
   ) {
-    return comparePlans(exclude.split(","), Number(extra));
+    const { world, model } = await this.inputs(id);
+    return comparePlans(exclude.split(","), Number(extra), world, model);
   }
   @Get("night/:id/review") async review(
     @Param("id") id: string,
@@ -126,8 +148,12 @@ class ConsoleApi {
       omit,
     );
   }
-  @Get("score") score(@Query("sites") sites = "") {
-    return evaluate(sky, sites.split(","));
+  @Get("score") async score(
+    @Query("campaign") id: string,
+    @Query("sites") sites = "",
+  ) {
+    const { world, model } = await this.inputs(id);
+    return evaluate(world, sites.split(","), model);
   }
   @Get("night/:id") state(@Param("id") id: string, @Query("at") at?: string) {
     return this.ledger.read(id, at === undefined ? undefined : Number(at));
@@ -171,6 +197,11 @@ async function main() {
           node: hostname(),
           method: req.method,
           path: req.path,
+          key:
+            req.path.startsWith("/api/night/") &&
+            /^[\w-]{1,80}$/.test(req.body?.key || "")
+              ? req.body.key
+              : undefined,
           status: res.statusCode,
           seconds,
         }),

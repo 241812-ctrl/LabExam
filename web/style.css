@@ -104,3 +104,69 @@ progress {
 input[type="checkbox"] {
   accent-color: #f9ba65;
 }
+
+body {
+  overflow-wrap: anywhere;
+}
+.auth {
+  border-top: 3px solid #7de3d1;
+  padding: 2rem;
+  background:
+    radial-gradient(circle at 90% 10%, #283f58, transparent 46%), #112033;
+  border-radius: 16px;
+}
+h2 {
+  letter-spacing: -0.03em;
+}
+.panel {
+  border: 1px solid #294158;
+}
+progress {
+  height: 8px;
+}
+summary {
+  padding: 0.5rem 0;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid orange;
+}
+@media (max-width: 500px) {
+  nav {
+    gap: 1rem;
+  }
+  td,
+  th {
+    font-size: 0.78rem;
+    padding: 0.4rem 0.1rem;
+  }
+  input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+  }
+}
+@media print {
+  header,
+  nav,
+  button,
+  label,
+  .journal,
+  .preview,
+  [role="alert"] {
+    display: none !important;
+  }
+  body {
+    background: white;
+    color: black;
+    font-size: 10pt;
+  }
+  .col-md-7 {
+    width: 100%;
+  }
+  details {
+    break-inside: avoid;
+  }
+  p {
+    margin: 2px;
+  }
+}

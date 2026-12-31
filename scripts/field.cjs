@@ -26,7 +26,7 @@ async function run() {
   fs.mkdirSync("exports", { recursive: true });
   fs.writeFileSync(
     "exports/" + name + ".json",
-    JSON.stringify(journal, null, 2),
+    JSON.stringify({ id: name, publication: state, events: journal }, null, 2),
   );
 }
 run();

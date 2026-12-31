@@ -12,7 +12,15 @@ import {
   BadRequestException,
 } from "@nestjs/common";
 import { createClient } from "redis";
-import { Command, State, decide, opening, view } from "./night";
+import {
+  validatePayload,
+  Command,
+  State,
+  decide,
+  opening,
+  view,
+} from "./night";
+import { isDeepStrictEqual } from "node:util";
 import { Counter } from "prom-client";
 @Entity()
 export class Campaign {
@@ -72,31 +80,51 @@ export class Ledger {
       .find({ where: { campaign: id }, order: { version: "ASC" } });
   }
   async read(id: string, cut?: number) {
-    const k = "campaign:" + id;
+    const latest = await db.getRepository(Decision).findOne({
+      where: { campaign: id },
+      order: { version: "DESC" },
+      select: { version: true },
+    });
+    const version = cut ?? latest?.version ?? 0;
+    if (
+      !Number.isInteger(version) ||
+      version < 0 ||
+      version > (latest?.version ?? 0)
+    )
+      throw new BadRequestException("Unknown version");
+    if (!latest) return view(opening());
+    const k = "umbra:v2:" + id + ":" + version;
     const cached = cache?.isReady ? await cache.get(k).catch(() => null) : null;
     if (cached) {
       hits.inc({ result: "hit" });
       return JSON.parse(cached);
     }
     hits.inc({ result: "miss" });
-    let state =
-      (await db.getRepository(Campaign).findOneBy({ id }))?.state ?? opening();
-    if (cut !== undefined) {
-      if (!Number.isInteger(cut) || cut < 0 || cut > state.version)
-        throw new BadRequestException("Unknown version");
-      state =
-        (await this.events(id)).filter((e) => e.version <= cut).at(-1)
-          ?.snapshot ?? opening();
-    }
-    const data = view(state);
+    const { snapshot } = await db
+      .getRepository(Decision)
+      .findOneByOrFail({ campaign: id, version: version || 1 });
+    const data = view(
+      version
+        ? snapshot
+        : {
+            ...snapshot,
+            ...opening(),
+            world: snapshot.world,
+            model: snapshot.model,
+            release: snapshot.release,
+          },
+    );
     if (cache?.isReady)
       await cache.set(k, JSON.stringify(data), { EX: 20 }).catch(() => null);
     return data;
   }
   async apply(id: string, c: Command, actor: string) {
+    validatePayload(c, actor);
+    let accepted = false;
     const run = () =>
       db.transaction(async (manager) => {
         const repo = manager.getRepository(Campaign);
+        if (url) await manager.query("SET LOCAL lock_timeout='4s'");
         if (url)
           await manager.query("SELECT pg_advisory_xact_lock(hashtext($1))", [
             id,
@@ -109,11 +137,15 @@ export class Ledger {
         const journal = manager.getRepository(Decision);
         const prev = await journal.findOneBy({ campaign: id, key: c.key });
         if (prev) {
-          if (prev.actor !== actor || prev.command.action !== c.action)
+          if (
+            prev.actor !== actor ||
+            !isDeepStrictEqual(prev.command, JSON.parse(JSON.stringify(c)))
+          )
             throw new ConflictException("Key taken");
-          return view(night.state);
+          return view(prev.snapshot);
         }
         night.state = decide(night.state, c, actor);
+        accepted = true;
         await repo.save(night);
         await journal.insert({
           campaign: id,
@@ -133,8 +165,7 @@ export class Ledger {
         () => {},
       );
     const state = await op;
-    commits.inc({ action: c.action });
-    if (cache?.isReady) await cache.del("campaign:" + id).catch(() => null);
+    if (accepted) commits.inc({ action: c.action });
     return state;
   }
 }
