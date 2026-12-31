@@ -1,0 +1,5327 @@
+{
+  "id": "meridian-241812",
+  "publication": {
+    "clear": 5,
+    "verdict": "H4",
+    "world": {
+      "speed": 8,
+      "budget": 14,
+      "limit": 5,
+      "stations": [
+        {
+          "id": "Astore",
+          "x": -11,
+          "y": -17,
+          "zone": "W",
+          "cost": 2,
+          "clock": 40,
+          "cloud": 0,
+          "humidity": 65,
+          "wind": 9
+        },
+        {
+          "id": "Bannu",
+          "x": 6,
+          "y": -13,
+          "zone": "W",
+          "cost": 3,
+          "clock": -80,
+          "cloud": 4,
+          "humidity": 47,
+          "wind": 19
+        },
+        {
+          "id": "Chitral",
+          "x": 0,
+          "y": -10,
+          "zone": "C",
+          "cost": 4,
+          "clock": 160,
+          "cloud": 14,
+          "humidity": 45,
+          "wind": 10
+        },
+        {
+          "id": "Dadu",
+          "x": -6,
+          "y": -8,
+          "zone": "C",
+          "cost": 2,
+          "clock": 0,
+          "cloud": 30,
+          "humidity": 52,
+          "wind": 7
+        },
+        {
+          "id": "Eagle",
+          "x": 11,
+          "y": -5,
+          "zone": "W",
+          "cost": 5,
+          "clock": -30,
+          "cloud": 10,
+          "humidity": 50,
+          "wind": 2
+        },
+        {
+          "id": "Fateh",
+          "x": 5,
+          "y": -2,
+          "zone": "E",
+          "cost": 3,
+          "clock": 110,
+          "cloud": 38,
+          "humidity": 21,
+          "wind": 6
+        },
+        {
+          "id": "Gul",
+          "x": -1,
+          "y": 0,
+          "zone": "C",
+          "cost": 2,
+          "clock": 50,
+          "cloud": 35,
+          "humidity": 29,
+          "wind": 14
+        },
+        {
+          "id": "Haro",
+          "x": -7,
+          "y": 2,
+          "zone": "E",
+          "cost": 5,
+          "clock": -60,
+          "cloud": 63,
+          "humidity": 41,
+          "wind": 1
+        },
+        {
+          "id": "Indus",
+          "x": 10,
+          "y": 5,
+          "zone": "N",
+          "cost": 4,
+          "clock": 90,
+          "cloud": 61,
+          "humidity": 66,
+          "wind": 14
+        },
+        {
+          "id": "Jhelum",
+          "x": 4,
+          "y": 8,
+          "zone": "E",
+          "cost": 2,
+          "clock": 100,
+          "cloud": 73,
+          "humidity": 36,
+          "wind": 1
+        },
+        {
+          "id": "Kaghan",
+          "x": -2,
+          "y": 11,
+          "zone": "N",
+          "cost": 3,
+          "clock": -10,
+          "cloud": 0,
+          "humidity": 52,
+          "wind": 21
+        },
+        {
+          "id": "Loralai",
+          "x": -8,
+          "y": 15,
+          "zone": "N",
+          "cost": 2,
+          "clock": -70,
+          "cloud": 25,
+          "humidity": 62,
+          "wind": 17
+        }
+      ],
+      "hypotheses": [
+        {
+          "id": "H1",
+          "centre": -7,
+          "radius": 6,
+          "weight": 12
+        },
+        {
+          "id": "H2",
+          "centre": -5,
+          "radius": 9,
+          "weight": 16
+        },
+        {
+          "id": "H3",
+          "centre": -2,
+          "radius": 7,
+          "weight": 18
+        },
+        {
+          "id": "H4",
+          "centre": 0,
+          "radius": 10,
+          "weight": 22
+        },
+        {
+          "id": "H5",
+          "centre": 2,
+          "radius": 8,
+          "weight": 14
+        },
+        {
+          "id": "H6",
+          "centre": 6,
+          "radius": 7,
+          "weight": 11
+        },
+        {
+          "id": "H7",
+          "centre": 8,
+          "radius": 6,
+          "weight": 7
+        }
+      ]
+    },
+    "model": {
+      "version": "logit-2",
+      "selected": "logit",
+      "w": [
+        3.7715609986752536,
+        -5.097479102213751,
+        -1.167400205819812,
+        -1.1950393928934182
+      ],
+      "constant": 0.52,
+      "table": [
+        0.8757396449704142,
+        0.7309644670050761,
+        0.5222222222222223,
+        0.33152173913043476,
+        0.12352941176470589
+      ],
+      "features": [
+        "1",
+        "cloud/100",
+        "humidity/100",
+        "wind/25"
+      ],
+      "split": "1-75 fit 76-90 select 91-120 test",
+      "seed": "fixed file order",
+      "command": "npm run train",
+      "development": [
+        {
+          "name": "logit",
+          "count": 180,
+          "forecast": 0.5421536272056517,
+          "observed": 0.5277777777777778,
+          "brier": 0.17469247158173826,
+          "bands": [
+            {
+              "count": 38,
+              "forecast": 0.12828836110700048,
+              "observed": 0.15789473684210525
+            },
+            {
+              "count": 25,
+              "forecast": 0.288456393778511,
+              "observed": 0.36
+            },
+            {
+              "count": 32,
+              "forecast": 0.5024439366987785,
+              "observed": 0.46875
+            },
+            {
+              "count": 36,
+              "forecast": 0.7170644870060694,
+              "observed": 0.5833333333333334
+            },
+            {
+              "count": 49,
+              "forecast": 0.8899746494675336,
+              "observed": 0.8979591836734694
+            }
+          ]
+        },
+        {
+          "name": "table",
+          "count": 180,
+          "forecast": 0.5458418252083892,
+          "observed": 0.5277777777777778,
+          "brier": 0.18543827383809258,
+          "bands": [
+            {
+              "count": 26,
+              "forecast": 0.12352941176470589,
+              "observed": 0.15384615384615385
+            },
+            {
+              "count": 38,
+              "forecast": 0.331521739130435,
+              "observed": 0.2894736842105263
+            },
+            {
+              "count": 39,
+              "forecast": 0.5222222222222223,
+              "observed": 0.46153846153846156
+            },
+            {
+              "count": 37,
+              "forecast": 0.7309644670050764,
+              "observed": 0.7837837837837838
+            },
+            {
+              "count": 40,
+              "forecast": 0.8757396449704151,
+              "observed": 0.825
+            }
+          ]
+        },
+        {
+          "name": "constant",
+          "count": 180,
+          "forecast": 0.5199999999999997,
+          "observed": 0.5277777777777778,
+          "brier": 0.2492888888888894,
+          "bands": [
+            {
+              "count": 0,
+              "forecast": null,
+              "observed": null
+            },
+            {
+              "count": 0,
+              "forecast": null,
+              "observed": null
+            },
+            {
+              "count": 180,
+              "forecast": 0.5199999999999997,
+              "observed": 0.5277777777777778
+            },
+            {
+              "count": 0,
+              "forecast": null,
+              "observed": null
+            },
+            {
+              "count": 0,
+              "forecast": null,
+              "observed": null
+            }
+          ]
+        }
+      ],
+      "evaluation": [
+        {
+          "name": "logit",
+          "count": 360,
+          "forecast": 0.5275823288886617,
+          "observed": 0.45,
+          "brier": 0.17563697002491915,
+          "bands": [
+            {
+              "count": 71,
+              "forecast": 0.12070411563463496,
+              "observed": 0.08450704225352113
+            },
+            {
+              "count": 64,
+              "forecast": 0.3020732711722432,
+              "observed": 0.1875
+            },
+            {
+              "count": 60,
+              "forecast": 0.48833729273905313,
+              "observed": 0.4
+            },
+            {
+              "count": 75,
+              "forecast": 0.7190981401129889,
+              "observed": 0.6
+            },
+            {
+              "count": 90,
+              "forecast": 0.8754928751335369,
+              "observed": 0.8333333333333334
+            }
+          ]
+        },
+        {
+          "name": "constant",
+          "count": 360,
+          "forecast": 0.5200000000000023,
+          "observed": 0.45,
+          "brier": 0.2524000000000005,
+          "bands": [
+            {
+              "count": 0,
+              "forecast": null,
+              "observed": null
+            },
+            {
+              "count": 0,
+              "forecast": null,
+              "observed": null
+            },
+            {
+              "count": 360,
+              "forecast": 0.5200000000000023,
+              "observed": 0.45
+            },
+            {
+              "count": 0,
+              "forecast": null,
+              "observed": null
+            },
+            {
+              "count": 0,
+              "forecast": null,
+              "observed": null
+            }
+          ]
+        },
+        {
+          "name": "table",
+          "count": 360,
+          "forecast": 0.5380547464207767,
+          "observed": 0.45,
+          "brier": 0.1905604906561516,
+          "bands": [
+            {
+              "count": 61,
+              "forecast": 0.12352941176470568,
+              "observed": 0.11475409836065574
+            },
+            {
+              "count": 68,
+              "forecast": 0.3315217391304347,
+              "observed": 0.25
+            },
+            {
+              "count": 75,
+              "forecast": 0.5222222222222228,
+              "observed": 0.29333333333333333
+            },
+            {
+              "count": 84,
+              "forecast": 0.7309644670050748,
+              "observed": 0.6904761904761905
+            },
+            {
+              "count": 72,
+              "forecast": 0.8757396449704156,
+              "observed": 0.8055555555555556
+            }
+          ]
+        }
+      ],
+      "brier": 0.17563697002491915
+    },
+    "release": "241812-v2",
+    "phase": "Sealed",
+    "version": 9,
+    "sites": [
+      "Bannu",
+      "Dadu",
+      "Gul",
+      "Jhelum",
+      "Kaghan"
+    ],
+    "reports": [
+      {
+        "station": "Bannu",
+        "kind": "MISS",
+        "revision": 1
+      },
+      {
+        "station": "Dadu",
+        "kind": "HIT",
+        "revision": 1,
+        "start": -1490,
+        "end": 10
+      },
+      {
+        "station": "Jhelum",
+        "kind": "HIT",
+        "revision": 1,
+        "start": -140,
+        "end": 1340
+      },
+      {
+        "station": "Kaghan",
+        "kind": "MISS",
+        "revision": 1
+      },
+      {
+        "station": "Gul",
+        "kind": "HIT",
+        "revision": 2,
+        "start": -1325,
+        "end": 1175
+      }
+    ],
+    "plan": {
+      "sites": [
+        "Bannu",
+        "Dadu",
+        "Gul",
+        "Jhelum",
+        "Kaghan"
+      ],
+      "cost": 12,
+      "score": 0.3632791565448368,
+      "pairs": [
+        {
+          "zones": {
+            "W": 0.8919440057992429,
+            "C": 0.727043762816917
+          },
+          "p": 0.9705054424178843,
+          "left": "H1",
+          "right": "H2",
+          "sites": [
+            "Bannu",
+            "Gul"
+          ],
+          "gain": 0.018633704494423378
+        },
+        {
+          "zones": {
+            "C": 0.727043762816917
+          },
+          "p": 0.727043762816917,
+          "left": "H1",
+          "right": "H3",
+          "sites": [
+            "Gul"
+          ],
+          "gain": 0.015704145276845407
+        },
+        {
+          "zones": {
+            "C": 0.727043762816917,
+            "E": 0.3970757745780854
+          },
+          "p": 0.8354280721223093,
+          "left": "H1",
+          "right": "H4",
+          "sites": [
+            "Gul",
+            "Jhelum"
+          ],
+          "gain": 0.022055301104028965
+        },
+        {
+          "zones": {
+            "C": 0.7859457245715401,
+            "E": 0.3970757745780854
+          },
+          "p": 0.8709414917890467,
+          "left": "H1",
+          "right": "H5",
+          "sites": [
+            "Dadu",
+            "Gul",
+            "Jhelum"
+          ],
+          "gain": 0.014631817062055984
+        },
+        {
+          "zones": {
+            "C": 0.7859457245715401,
+            "E": 0.3970757745780854,
+            "N": 0.8966625551431696
+          },
+          "p": 0.9866634235244458,
+          "left": "H1",
+          "right": "H6",
+          "sites": [
+            "Dadu",
+            "Gul",
+            "Jhelum",
+            "Kaghan"
+          ],
+          "gain": 0.013023957190522685
+        },
+        {
+          "zones": {
+            "C": 0.7859457245715401,
+            "E": 0.3970757745780854,
+            "N": 0.8966625551431696
+          },
+          "p": 0.9866634235244458,
+          "left": "H1",
+          "right": "H7",
+          "sites": [
+            "Dadu",
+            "Jhelum",
+            "Kaghan"
+          ],
+          "gain": 0.008287972757605346
+        },
+        {
+          "zones": {
+            "W": 0.8919440057992429
+          },
+          "p": 0.8919440057992429,
+          "left": "H2",
+          "right": "H3",
+          "sites": [
+            "Bannu"
+          ],
+          "gain": 0.025687987367018196
+        },
+        {
+          "zones": {
+            "W": 0.8919440057992429,
+            "E": 0.3970757745780854
+          },
+          "p": 0.9348504233943137,
+          "left": "H2",
+          "right": "H4",
+          "sites": [
+            "Bannu",
+            "Jhelum"
+          ],
+          "gain": 0.032906734903479846
+        },
+        {
+          "zones": {
+            "W": 0.8919440057992429,
+            "C": 0.7859457245715401,
+            "E": 0.3970757745780854
+          },
+          "p": 0.9860544545851989,
+          "left": "H2",
+          "right": "H5",
+          "sites": [
+            "Bannu",
+            "Dadu",
+            "Jhelum"
+          ],
+          "gain": 0.022087619782708456
+        },
+        {
+          "zones": {
+            "W": 0.8919440057992429,
+            "C": 0.7859457245715401,
+            "E": 0.3970757745780854,
+            "N": 0.8966625551431696
+          },
+          "p": 0.9985589029696995,
+          "left": "H2",
+          "right": "H6",
+          "sites": [
+            "Bannu",
+            "Dadu",
+            "Jhelum",
+            "Kaghan"
+          ],
+          "gain": 0.01757463669226671
+        },
+        {
+          "zones": {
+            "W": 0.8919440057992429,
+            "C": 0.7859457245715401,
+            "E": 0.3970757745780854,
+            "N": 0.8966625551431696
+          },
+          "p": 0.9985589029696995,
+          "left": "H2",
+          "right": "H7",
+          "sites": [
+            "Bannu",
+            "Dadu",
+            "Gul",
+            "Jhelum",
+            "Kaghan"
+          ],
+          "gain": 0.011183859713260634
+        },
+        {
+          "zones": {
+            "E": 0.3970757745780854
+          },
+          "p": 0.3970757745780854,
+          "left": "H3",
+          "right": "H4",
+          "sites": [
+            "Jhelum"
+          ],
+          "gain": 0.015724200673292183
+        },
+        {
+          "zones": {
+            "C": 0.7859457245715401,
+            "E": 0.3970757745780854
+          },
+          "p": 0.8709414917890467,
+          "left": "H3",
+          "right": "H5",
+          "sites": [
+            "Dadu",
+            "Jhelum"
+          ],
+          "gain": 0.021947725593083976
+        },
+        {
+          "zones": {
+            "C": 0.7859457245715401,
+            "E": 0.3970757745780854,
+            "N": 0.8966625551431696
+          },
+          "p": 0.9866634235244458,
+          "left": "H3",
+          "right": "H6",
+          "sites": [
+            "Dadu",
+            "Jhelum",
+            "Kaghan"
+          ],
+          "gain": 0.01953593578578403
+        },
+        {
+          "zones": {
+            "C": 0.7859457245715401,
+            "E": 0.3970757745780854,
+            "N": 0.8966625551431696
+          },
+          "p": 0.9866634235244458,
+          "left": "H3",
+          "right": "H7",
+          "sites": [
+            "Dadu",
+            "Gul",
+            "Jhelum",
+            "Kaghan"
+          ],
+          "gain": 0.012431959136408016
+        },
+        {
+          "zones": {
+            "C": 0.7859457245715401
+          },
+          "p": 0.7859457245715401,
+          "left": "H4",
+          "right": "H5",
+          "sites": [
+            "Dadu"
+          ],
+          "gain": 0.024207128316803436
+        },
+        {
+          "zones": {
+            "C": 0.7859457245715401,
+            "N": 0.8966625551431696
+          },
+          "p": 0.9778801781165427,
+          "left": "H4",
+          "right": "H6",
+          "sites": [
+            "Dadu",
+            "Kaghan"
+          ],
+          "gain": 0.023664700310420336
+        },
+        {
+          "zones": {
+            "C": 0.7859457245715401,
+            "N": 0.8966625551431696
+          },
+          "p": 0.9778801781165427,
+          "left": "H4",
+          "right": "H7",
+          "sites": [
+            "Dadu",
+            "Gul",
+            "Kaghan"
+          ],
+          "gain": 0.01505935474299476
+        },
+        {
+          "zones": {
+            "N": 0.8966625551431696
+          },
+          "p": 0.8966625551431696,
+          "left": "H5",
+          "right": "H6",
+          "sites": [
+            "Kaghan"
+          ],
+          "gain": 0.013808603349204814
+        },
+        {
+          "zones": {
+            "C": 0.727043762816917,
+            "N": 0.8966625551431696
+          },
+          "p": 0.9717933998917653,
+          "left": "H5",
+          "right": "H7",
+          "sites": [
+            "Gul",
+            "Kaghan"
+          ],
+          "gain": 0.0095235753189393
+        },
+        {
+          "zones": {
+            "C": 0.727043762816917
+          },
+          "p": 0.727043762816917,
+          "left": "H6",
+          "right": "H7",
+          "sites": [
+            "Gul"
+          ],
+          "gain": 0.005598236973690261
+        }
+      ]
+    },
+    "posterior": [
+      {
+        "id": "H4",
+        "centre": 0,
+        "radius": 10,
+        "weight": 22,
+        "value": 1,
+        "factors": [
+          {
+            "station": "Bannu",
+            "prediction": null,
+            "log": -0.020202707317519466,
+            "likelihood": 0.98
+          },
+          {
+            "station": "Dadu",
+            "prediction": {
+              "duration": 1500,
+              "start": -1500,
+              "end": 0
+            },
+            "log": -0.022702707317519465,
+            "likelihood": 0.9775530599495109
+          },
+          {
+            "station": "Jhelum",
+            "prediction": {
+              "duration": 1500,
+              "start": -250,
+              "end": 1250
+            },
+            "log": -0.022702707317519465,
+            "likelihood": 0.9775530599495109
+          },
+          {
+            "station": "Kaghan",
+            "prediction": null,
+            "log": -0.020202707317519466,
+            "likelihood": 0.98
+          },
+          {
+            "station": "Gul",
+            "prediction": {
+              "duration": 2500,
+              "start": -1375,
+              "end": 1125
+            },
+            "log": -0.020202707317519466,
+            "likelihood": 0.98
+          }
+        ],
+        "p": 0.9982154691919074
+      },
+      {
+        "id": "H5",
+        "centre": 2,
+        "radius": 8,
+        "weight": 14,
+        "value": 0.001529322546263731,
+        "factors": [
+          {
+            "station": "Bannu",
+            "prediction": null,
+            "log": -0.020202707317519466,
+            "likelihood": 0.98
+          },
+          {
+            "station": "Dadu",
+            "prediction": null,
+            "log": -3.912023005428146,
+            "likelihood": 0.020000000000000004
+          },
+          {
+            "station": "Jhelum",
+            "prediction": {
+              "duration": 1322.8756555322955,
+              "start": -161,
+              "end": 1161
+            },
+            "log": -0.17622770731751947,
+            "likelihood": 0.8384270456254468
+          },
+          {
+            "station": "Kaghan",
+            "prediction": null,
+            "log": -0.020202707317519466,
+            "likelihood": 0.98
+          },
+          {
+            "station": "Gul",
+            "prediction": {
+              "duration": 1936.4916731037085,
+              "start": -1093,
+              "end": 843
+            },
+            "log": -2.0083027073175193,
+            "likelihood": 0.13421628577254416
+          }
+        ],
+        "p": 0.0015265934230644128
+      },
+      {
+        "id": "H1",
+        "centre": -7,
+        "radius": 6,
+        "weight": 12,
+        "value": 0.00022717806974366755,
+        "factors": [
+          {
+            "station": "Bannu",
+            "prediction": null,
+            "log": -0.020202707317519466,
+            "likelihood": 0.98
+          },
+          {
+            "station": "Dadu",
+            "prediction": {
+              "duration": 1479.019945774904,
+              "start": -1490,
+              "end": -10
+            },
+            "log": -0.025202707317519467,
+            "likelihood": 0.9751122296088286
+          },
+          {
+            "station": "Jhelum",
+            "prediction": null,
+            "log": -3.912023005428146,
+            "likelihood": 0.020000000000000004
+          },
+          {
+            "station": "Kaghan",
+            "prediction": null,
+            "log": -0.020202707317519466,
+            "likelihood": 0.98
+          },
+          {
+            "station": "Gul",
+            "prediction": null,
+            "log": -3.912023005428146,
+            "likelihood": 0.020000000000000004
+          }
+        ],
+        "p": 0.00022677266347928698
+      },
+      {
+        "id": "H3",
+        "centre": -2,
+        "radius": 7,
+        "weight": 18,
+        "value": 0.000026244844359402927,
+        "factors": [
+          {
+            "station": "Bannu",
+            "prediction": null,
+            "log": -0.020202707317519466,
+            "likelihood": 0.98
+          },
+          {
+            "station": "Dadu",
+            "prediction": {
+              "duration": 901.3878188659972,
+              "start": -1201,
+              "end": -299
+            },
+            "log": -2.2577277073175197,
+            "likelihood": 0.10458786919901347
+          },
+          {
+            "station": "Jhelum",
+            "prediction": null,
+            "log": -3.912023005428146,
+            "likelihood": 0.020000000000000004
+          },
+          {
+            "station": "Kaghan",
+            "prediction": null,
+            "log": -0.020202707317519466,
+            "likelihood": 0.98
+          },
+          {
+            "station": "Gul",
+            "prediction": {
+              "duration": 1677.0509831248423,
+              "start": -964,
+              "end": 714
+            },
+            "log": -4.243227707317519,
+            "likelihood": 0.014361163322638199
+          }
+        ],
+        "p": 0.00002619800962608998
+      },
+      {
+        "id": "H7",
+        "centre": 8,
+        "radius": 6,
+        "weight": 7,
+        "value": 0.0000027112705409699248,
+        "factors": [
+          {
+            "station": "Bannu",
+            "prediction": null,
+            "log": -0.020202707317519466,
+            "likelihood": 0.98
+          },
+          {
+            "station": "Dadu",
+            "prediction": null,
+            "log": -3.912023005428146,
+            "likelihood": 0.020000000000000004
+          },
+          {
+            "station": "Jhelum",
+            "prediction": {
+              "duration": 1500,
+              "start": -250,
+              "end": 1250
+            },
+            "log": -0.022702707317519465,
+            "likelihood": 0.9775530599495109
+          },
+          {
+            "station": "Kaghan",
+            "prediction": {
+              "duration": 1299.038105676658,
+              "start": -900,
+              "end": 400
+            },
+            "log": -3.912023005428146,
+            "likelihood": 0.020000000000000004
+          },
+          {
+            "station": "Gul",
+            "prediction": null,
+            "log": -3.912023005428146,
+            "likelihood": 0.020000000000000004
+          }
+        ],
+        "p": 0.0000027064321951604903
+      },
+      {
+        "id": "H2",
+        "centre": -5,
+        "radius": 9,
+        "weight": 16,
+        "value": 0.0000022643012911679647,
+        "factors": [
+          {
+            "station": "Bannu",
+            "prediction": {
+              "duration": 1030.7764064044152,
+              "start": 235,
+              "end": 1265
+            },
+            "log": -3.912023005428146,
+            "likelihood": 0.020000000000000004
+          },
+          {
+            "station": "Dadu",
+            "prediction": {
+              "duration": 2121.3203435596424,
+              "start": -1811,
+              "end": 311
+            },
+            "log": -2.4407277073175195,
+            "likelihood": 0.08709744694533457
+          },
+          {
+            "station": "Jhelum",
+            "prediction": null,
+            "log": -3.912023005428146,
+            "likelihood": 0.020000000000000004
+          },
+          {
+            "station": "Kaghan",
+            "prediction": null,
+            "log": -0.020202707317519466,
+            "likelihood": 0.98
+          },
+          {
+            "station": "Gul",
+            "prediction": {
+              "duration": 1870.8286933869706,
+              "start": -1060,
+              "end": 810
+            },
+            "log": -2.5008277073175194,
+            "likelihood": 0.08201708438031474
+          }
+        ],
+        "p": 0.000002260260575755072
+      },
+      {
+        "id": "H6",
+        "centre": 6,
+        "radius": 7,
+        "weight": 11,
+        "value": 1.9186047825991692e-11,
+        "factors": [
+          {
+            "station": "Bannu",
+            "prediction": null,
+            "log": -0.020202707317519466,
+            "likelihood": 0.98
+          },
+          {
+            "station": "Dadu",
+            "prediction": null,
+            "log": -3.912023005428146,
+            "likelihood": 0.020000000000000004
+          },
+          {
+            "station": "Jhelum",
+            "prediction": {
+              "duration": 1677.0509831248423,
+              "start": -339,
+              "end": 1339
+            },
+            "log": -0.26522770731751943,
+            "likelihood": 0.7670312714555452
+          },
+          {
+            "station": "Kaghan",
+            "prediction": {
+              "duration": 1224.744871391589,
+              "start": -862,
+              "end": 362
+            },
+            "log": -3.912023005428146,
+            "likelihood": 0.020000000000000004
+          },
+          {
+            "station": "Gul",
+            "prediction": {
+              "duration": 901.3878188659972,
+              "start": -576,
+              "end": 326
+            },
+            "log": -15.98022770731752,
+            "likelihood": 1.1478239628118238e-7
+          }
+        ],
+        "p": 1.9151809732560673e-11
+      }
+    ]
+  },
+  "events": [
+    {
+      "seq": 21,
+      "campaign": "meridian-241812",
+      "version": 1,
+      "actor": "director",
+      "key": "a48fc1ff-5e94-4382-a698-84255972e1d4",
+      "command": {
+        "key": "a48fc1ff-5e94-4382-a698-84255972e1d4",
+        "version": 0,
+        "action": "plan",
+        "sites": [
+          "Bannu",
+          "Dadu",
+          "Gul",
+          "Jhelum",
+          "Kaghan"
+        ]
+      },
+      "snapshot": {
+        "world": {
+          "speed": 8,
+          "budget": 14,
+          "limit": 5,
+          "stations": [
+            {
+              "id": "Astore",
+              "x": -11,
+              "y": -17,
+              "zone": "W",
+              "cost": 2,
+              "clock": 40,
+              "cloud": 0,
+              "humidity": 65,
+              "wind": 9
+            },
+            {
+              "id": "Bannu",
+              "x": 6,
+              "y": -13,
+              "zone": "W",
+              "cost": 3,
+              "clock": -80,
+              "cloud": 4,
+              "humidity": 47,
+              "wind": 19
+            },
+            {
+              "id": "Chitral",
+              "x": 0,
+              "y": -10,
+              "zone": "C",
+              "cost": 4,
+              "clock": 160,
+              "cloud": 14,
+              "humidity": 45,
+              "wind": 10
+            },
+            {
+              "id": "Dadu",
+              "x": -6,
+              "y": -8,
+              "zone": "C",
+              "cost": 2,
+              "clock": 0,
+              "cloud": 30,
+              "humidity": 52,
+              "wind": 7
+            },
+            {
+              "id": "Eagle",
+              "x": 11,
+              "y": -5,
+              "zone": "W",
+              "cost": 5,
+              "clock": -30,
+              "cloud": 10,
+              "humidity": 50,
+              "wind": 2
+            },
+            {
+              "id": "Fateh",
+              "x": 5,
+              "y": -2,
+              "zone": "E",
+              "cost": 3,
+              "clock": 110,
+              "cloud": 38,
+              "humidity": 21,
+              "wind": 6
+            },
+            {
+              "id": "Gul",
+              "x": -1,
+              "y": 0,
+              "zone": "C",
+              "cost": 2,
+              "clock": 50,
+              "cloud": 35,
+              "humidity": 29,
+              "wind": 14
+            },
+            {
+              "id": "Haro",
+              "x": -7,
+              "y": 2,
+              "zone": "E",
+              "cost": 5,
+              "clock": -60,
+              "cloud": 63,
+              "humidity": 41,
+              "wind": 1
+            },
+            {
+              "id": "Indus",
+              "x": 10,
+              "y": 5,
+              "zone": "N",
+              "cost": 4,
+              "clock": 90,
+              "cloud": 61,
+              "humidity": 66,
+              "wind": 14
+            },
+            {
+              "id": "Jhelum",
+              "x": 4,
+              "y": 8,
+              "zone": "E",
+              "cost": 2,
+              "clock": 100,
+              "cloud": 73,
+              "humidity": 36,
+              "wind": 1
+            },
+            {
+              "id": "Kaghan",
+              "x": -2,
+              "y": 11,
+              "zone": "N",
+              "cost": 3,
+              "clock": -10,
+              "cloud": 0,
+              "humidity": 52,
+              "wind": 21
+            },
+            {
+              "id": "Loralai",
+              "x": -8,
+              "y": 15,
+              "zone": "N",
+              "cost": 2,
+              "clock": -70,
+              "cloud": 25,
+              "humidity": 62,
+              "wind": 17
+            }
+          ],
+          "hypotheses": [
+            {
+              "id": "H1",
+              "centre": -7,
+              "radius": 6,
+              "weight": 12
+            },
+            {
+              "id": "H2",
+              "centre": -5,
+              "radius": 9,
+              "weight": 16
+            },
+            {
+              "id": "H3",
+              "centre": -2,
+              "radius": 7,
+              "weight": 18
+            },
+            {
+              "id": "H4",
+              "centre": 0,
+              "radius": 10,
+              "weight": 22
+            },
+            {
+              "id": "H5",
+              "centre": 2,
+              "radius": 8,
+              "weight": 14
+            },
+            {
+              "id": "H6",
+              "centre": 6,
+              "radius": 7,
+              "weight": 11
+            },
+            {
+              "id": "H7",
+              "centre": 8,
+              "radius": 6,
+              "weight": 7
+            }
+          ]
+        },
+        "model": {
+          "version": "logit-2",
+          "selected": "logit",
+          "w": [
+            3.7715609986752536,
+            -5.097479102213751,
+            -1.167400205819812,
+            -1.1950393928934182
+          ],
+          "constant": 0.52,
+          "table": [
+            0.8757396449704142,
+            0.7309644670050761,
+            0.5222222222222223,
+            0.33152173913043476,
+            0.12352941176470589
+          ],
+          "features": [
+            "1",
+            "cloud/100",
+            "humidity/100",
+            "wind/25"
+          ],
+          "split": "1-75 fit 76-90 select 91-120 test",
+          "seed": "fixed file order",
+          "command": "npm run train",
+          "development": [
+            {
+              "name": "logit",
+              "count": 180,
+              "forecast": 0.5421536272056517,
+              "observed": 0.5277777777777778,
+              "brier": 0.17469247158173826,
+              "bands": [
+                {
+                  "count": 38,
+                  "forecast": 0.12828836110700048,
+                  "observed": 0.15789473684210525
+                },
+                {
+                  "count": 25,
+                  "forecast": 0.288456393778511,
+                  "observed": 0.36
+                },
+                {
+                  "count": 32,
+                  "forecast": 0.5024439366987785,
+                  "observed": 0.46875
+                },
+                {
+                  "count": 36,
+                  "forecast": 0.7170644870060694,
+                  "observed": 0.5833333333333334
+                },
+                {
+                  "count": 49,
+                  "forecast": 0.8899746494675336,
+                  "observed": 0.8979591836734694
+                }
+              ]
+            },
+            {
+              "name": "table",
+              "count": 180,
+              "forecast": 0.5458418252083892,
+              "observed": 0.5277777777777778,
+              "brier": 0.18543827383809258,
+              "bands": [
+                {
+                  "count": 26,
+                  "forecast": 0.12352941176470589,
+                  "observed": 0.15384615384615385
+                },
+                {
+                  "count": 38,
+                  "forecast": 0.331521739130435,
+                  "observed": 0.2894736842105263
+                },
+                {
+                  "count": 39,
+                  "forecast": 0.5222222222222223,
+                  "observed": 0.46153846153846156
+                },
+                {
+                  "count": 37,
+                  "forecast": 0.7309644670050764,
+                  "observed": 0.7837837837837838
+                },
+                {
+                  "count": 40,
+                  "forecast": 0.8757396449704151,
+                  "observed": 0.825
+                }
+              ]
+            },
+            {
+              "name": "constant",
+              "count": 180,
+              "forecast": 0.5199999999999997,
+              "observed": 0.5277777777777778,
+              "brier": 0.2492888888888894,
+              "bands": [
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 180,
+                  "forecast": 0.5199999999999997,
+                  "observed": 0.5277777777777778
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                }
+              ]
+            }
+          ],
+          "evaluation": [
+            {
+              "name": "logit",
+              "count": 360,
+              "forecast": 0.5275823288886617,
+              "observed": 0.45,
+              "brier": 0.17563697002491915,
+              "bands": [
+                {
+                  "count": 71,
+                  "forecast": 0.12070411563463496,
+                  "observed": 0.08450704225352113
+                },
+                {
+                  "count": 64,
+                  "forecast": 0.3020732711722432,
+                  "observed": 0.1875
+                },
+                {
+                  "count": 60,
+                  "forecast": 0.48833729273905313,
+                  "observed": 0.4
+                },
+                {
+                  "count": 75,
+                  "forecast": 0.7190981401129889,
+                  "observed": 0.6
+                },
+                {
+                  "count": 90,
+                  "forecast": 0.8754928751335369,
+                  "observed": 0.8333333333333334
+                }
+              ]
+            },
+            {
+              "name": "constant",
+              "count": 360,
+              "forecast": 0.5200000000000023,
+              "observed": 0.45,
+              "brier": 0.2524000000000005,
+              "bands": [
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 360,
+                  "forecast": 0.5200000000000023,
+                  "observed": 0.45
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                }
+              ]
+            },
+            {
+              "name": "table",
+              "count": 360,
+              "forecast": 0.5380547464207767,
+              "observed": 0.45,
+              "brier": 0.1905604906561516,
+              "bands": [
+                {
+                  "count": 61,
+                  "forecast": 0.12352941176470568,
+                  "observed": 0.11475409836065574
+                },
+                {
+                  "count": 68,
+                  "forecast": 0.3315217391304347,
+                  "observed": 0.25
+                },
+                {
+                  "count": 75,
+                  "forecast": 0.5222222222222228,
+                  "observed": 0.29333333333333333
+                },
+                {
+                  "count": 84,
+                  "forecast": 0.7309644670050748,
+                  "observed": 0.6904761904761905
+                },
+                {
+                  "count": 72,
+                  "forecast": 0.8757396449704156,
+                  "observed": 0.8055555555555556
+                }
+              ]
+            }
+          ],
+          "brier": 0.17563697002491915
+        },
+        "release": "241812-v2",
+        "phase": "Draft",
+        "version": 1,
+        "sites": [
+          "Bannu",
+          "Dadu",
+          "Gul",
+          "Jhelum",
+          "Kaghan"
+        ],
+        "reports": []
+      },
+      "at": "2026-12-31T08:22:55.357Z"
+    },
+    {
+      "seq": 22,
+      "campaign": "meridian-241812",
+      "version": 2,
+      "actor": "director",
+      "key": "e8d4f047-f12a-4143-9f90-c70bf85aba47",
+      "command": {
+        "key": "e8d4f047-f12a-4143-9f90-c70bf85aba47",
+        "version": 1,
+        "action": "lock"
+      },
+      "snapshot": {
+        "world": {
+          "speed": 8,
+          "budget": 14,
+          "limit": 5,
+          "stations": [
+            {
+              "id": "Astore",
+              "x": -11,
+              "y": -17,
+              "zone": "W",
+              "cost": 2,
+              "clock": 40,
+              "cloud": 0,
+              "humidity": 65,
+              "wind": 9
+            },
+            {
+              "id": "Bannu",
+              "x": 6,
+              "y": -13,
+              "zone": "W",
+              "cost": 3,
+              "clock": -80,
+              "cloud": 4,
+              "humidity": 47,
+              "wind": 19
+            },
+            {
+              "id": "Chitral",
+              "x": 0,
+              "y": -10,
+              "zone": "C",
+              "cost": 4,
+              "clock": 160,
+              "cloud": 14,
+              "humidity": 45,
+              "wind": 10
+            },
+            {
+              "id": "Dadu",
+              "x": -6,
+              "y": -8,
+              "zone": "C",
+              "cost": 2,
+              "clock": 0,
+              "cloud": 30,
+              "humidity": 52,
+              "wind": 7
+            },
+            {
+              "id": "Eagle",
+              "x": 11,
+              "y": -5,
+              "zone": "W",
+              "cost": 5,
+              "clock": -30,
+              "cloud": 10,
+              "humidity": 50,
+              "wind": 2
+            },
+            {
+              "id": "Fateh",
+              "x": 5,
+              "y": -2,
+              "zone": "E",
+              "cost": 3,
+              "clock": 110,
+              "cloud": 38,
+              "humidity": 21,
+              "wind": 6
+            },
+            {
+              "id": "Gul",
+              "x": -1,
+              "y": 0,
+              "zone": "C",
+              "cost": 2,
+              "clock": 50,
+              "cloud": 35,
+              "humidity": 29,
+              "wind": 14
+            },
+            {
+              "id": "Haro",
+              "x": -7,
+              "y": 2,
+              "zone": "E",
+              "cost": 5,
+              "clock": -60,
+              "cloud": 63,
+              "humidity": 41,
+              "wind": 1
+            },
+            {
+              "id": "Indus",
+              "x": 10,
+              "y": 5,
+              "zone": "N",
+              "cost": 4,
+              "clock": 90,
+              "cloud": 61,
+              "humidity": 66,
+              "wind": 14
+            },
+            {
+              "id": "Jhelum",
+              "x": 4,
+              "y": 8,
+              "zone": "E",
+              "cost": 2,
+              "clock": 100,
+              "cloud": 73,
+              "humidity": 36,
+              "wind": 1
+            },
+            {
+              "id": "Kaghan",
+              "x": -2,
+              "y": 11,
+              "zone": "N",
+              "cost": 3,
+              "clock": -10,
+              "cloud": 0,
+              "humidity": 52,
+              "wind": 21
+            },
+            {
+              "id": "Loralai",
+              "x": -8,
+              "y": 15,
+              "zone": "N",
+              "cost": 2,
+              "clock": -70,
+              "cloud": 25,
+              "humidity": 62,
+              "wind": 17
+            }
+          ],
+          "hypotheses": [
+            {
+              "id": "H1",
+              "centre": -7,
+              "radius": 6,
+              "weight": 12
+            },
+            {
+              "id": "H2",
+              "centre": -5,
+              "radius": 9,
+              "weight": 16
+            },
+            {
+              "id": "H3",
+              "centre": -2,
+              "radius": 7,
+              "weight": 18
+            },
+            {
+              "id": "H4",
+              "centre": 0,
+              "radius": 10,
+              "weight": 22
+            },
+            {
+              "id": "H5",
+              "centre": 2,
+              "radius": 8,
+              "weight": 14
+            },
+            {
+              "id": "H6",
+              "centre": 6,
+              "radius": 7,
+              "weight": 11
+            },
+            {
+              "id": "H7",
+              "centre": 8,
+              "radius": 6,
+              "weight": 7
+            }
+          ]
+        },
+        "model": {
+          "version": "logit-2",
+          "selected": "logit",
+          "w": [
+            3.7715609986752536,
+            -5.097479102213751,
+            -1.167400205819812,
+            -1.1950393928934182
+          ],
+          "constant": 0.52,
+          "table": [
+            0.8757396449704142,
+            0.7309644670050761,
+            0.5222222222222223,
+            0.33152173913043476,
+            0.12352941176470589
+          ],
+          "features": [
+            "1",
+            "cloud/100",
+            "humidity/100",
+            "wind/25"
+          ],
+          "split": "1-75 fit 76-90 select 91-120 test",
+          "seed": "fixed file order",
+          "command": "npm run train",
+          "development": [
+            {
+              "name": "logit",
+              "count": 180,
+              "forecast": 0.5421536272056517,
+              "observed": 0.5277777777777778,
+              "brier": 0.17469247158173826,
+              "bands": [
+                {
+                  "count": 38,
+                  "forecast": 0.12828836110700048,
+                  "observed": 0.15789473684210525
+                },
+                {
+                  "count": 25,
+                  "forecast": 0.288456393778511,
+                  "observed": 0.36
+                },
+                {
+                  "count": 32,
+                  "forecast": 0.5024439366987785,
+                  "observed": 0.46875
+                },
+                {
+                  "count": 36,
+                  "forecast": 0.7170644870060694,
+                  "observed": 0.5833333333333334
+                },
+                {
+                  "count": 49,
+                  "forecast": 0.8899746494675336,
+                  "observed": 0.8979591836734694
+                }
+              ]
+            },
+            {
+              "name": "table",
+              "count": 180,
+              "forecast": 0.5458418252083892,
+              "observed": 0.5277777777777778,
+              "brier": 0.18543827383809258,
+              "bands": [
+                {
+                  "count": 26,
+                  "forecast": 0.12352941176470589,
+                  "observed": 0.15384615384615385
+                },
+                {
+                  "count": 38,
+                  "forecast": 0.331521739130435,
+                  "observed": 0.2894736842105263
+                },
+                {
+                  "count": 39,
+                  "forecast": 0.5222222222222223,
+                  "observed": 0.46153846153846156
+                },
+                {
+                  "count": 37,
+                  "forecast": 0.7309644670050764,
+                  "observed": 0.7837837837837838
+                },
+                {
+                  "count": 40,
+                  "forecast": 0.8757396449704151,
+                  "observed": 0.825
+                }
+              ]
+            },
+            {
+              "name": "constant",
+              "count": 180,
+              "forecast": 0.5199999999999997,
+              "observed": 0.5277777777777778,
+              "brier": 0.2492888888888894,
+              "bands": [
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 180,
+                  "forecast": 0.5199999999999997,
+                  "observed": 0.5277777777777778
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                }
+              ]
+            }
+          ],
+          "evaluation": [
+            {
+              "name": "logit",
+              "count": 360,
+              "forecast": 0.5275823288886617,
+              "observed": 0.45,
+              "brier": 0.17563697002491915,
+              "bands": [
+                {
+                  "count": 71,
+                  "forecast": 0.12070411563463496,
+                  "observed": 0.08450704225352113
+                },
+                {
+                  "count": 64,
+                  "forecast": 0.3020732711722432,
+                  "observed": 0.1875
+                },
+                {
+                  "count": 60,
+                  "forecast": 0.48833729273905313,
+                  "observed": 0.4
+                },
+                {
+                  "count": 75,
+                  "forecast": 0.7190981401129889,
+                  "observed": 0.6
+                },
+                {
+                  "count": 90,
+                  "forecast": 0.8754928751335369,
+                  "observed": 0.8333333333333334
+                }
+              ]
+            },
+            {
+              "name": "constant",
+              "count": 360,
+              "forecast": 0.5200000000000023,
+              "observed": 0.45,
+              "brier": 0.2524000000000005,
+              "bands": [
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 360,
+                  "forecast": 0.5200000000000023,
+                  "observed": 0.45
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                }
+              ]
+            },
+            {
+              "name": "table",
+              "count": 360,
+              "forecast": 0.5380547464207767,
+              "observed": 0.45,
+              "brier": 0.1905604906561516,
+              "bands": [
+                {
+                  "count": 61,
+                  "forecast": 0.12352941176470568,
+                  "observed": 0.11475409836065574
+                },
+                {
+                  "count": 68,
+                  "forecast": 0.3315217391304347,
+                  "observed": 0.25
+                },
+                {
+                  "count": 75,
+                  "forecast": 0.5222222222222228,
+                  "observed": 0.29333333333333333
+                },
+                {
+                  "count": 84,
+                  "forecast": 0.7309644670050748,
+                  "observed": 0.6904761904761905
+                },
+                {
+                  "count": 72,
+                  "forecast": 0.8757396449704156,
+                  "observed": 0.8055555555555556
+                }
+              ]
+            }
+          ],
+          "brier": 0.17563697002491915
+        },
+        "release": "241812-v2",
+        "phase": "Live",
+        "version": 2,
+        "sites": [
+          "Bannu",
+          "Dadu",
+          "Gul",
+          "Jhelum",
+          "Kaghan"
+        ],
+        "reports": []
+      },
+      "at": "2026-12-31T08:22:55.368Z"
+    },
+    {
+      "seq": 23,
+      "campaign": "meridian-241812",
+      "version": 3,
+      "actor": "observer",
+      "key": "b07a3238-a62e-4112-b965-cd9f996c4baa",
+      "command": {
+        "key": "b07a3238-a62e-4112-b965-cd9f996c4baa",
+        "version": 2,
+        "action": "report",
+        "station": "Bannu",
+        "kind": "MISS",
+        "revision": 1
+      },
+      "snapshot": {
+        "world": {
+          "speed": 8,
+          "budget": 14,
+          "limit": 5,
+          "stations": [
+            {
+              "id": "Astore",
+              "x": -11,
+              "y": -17,
+              "zone": "W",
+              "cost": 2,
+              "clock": 40,
+              "cloud": 0,
+              "humidity": 65,
+              "wind": 9
+            },
+            {
+              "id": "Bannu",
+              "x": 6,
+              "y": -13,
+              "zone": "W",
+              "cost": 3,
+              "clock": -80,
+              "cloud": 4,
+              "humidity": 47,
+              "wind": 19
+            },
+            {
+              "id": "Chitral",
+              "x": 0,
+              "y": -10,
+              "zone": "C",
+              "cost": 4,
+              "clock": 160,
+              "cloud": 14,
+              "humidity": 45,
+              "wind": 10
+            },
+            {
+              "id": "Dadu",
+              "x": -6,
+              "y": -8,
+              "zone": "C",
+              "cost": 2,
+              "clock": 0,
+              "cloud": 30,
+              "humidity": 52,
+              "wind": 7
+            },
+            {
+              "id": "Eagle",
+              "x": 11,
+              "y": -5,
+              "zone": "W",
+              "cost": 5,
+              "clock": -30,
+              "cloud": 10,
+              "humidity": 50,
+              "wind": 2
+            },
+            {
+              "id": "Fateh",
+              "x": 5,
+              "y": -2,
+              "zone": "E",
+              "cost": 3,
+              "clock": 110,
+              "cloud": 38,
+              "humidity": 21,
+              "wind": 6
+            },
+            {
+              "id": "Gul",
+              "x": -1,
+              "y": 0,
+              "zone": "C",
+              "cost": 2,
+              "clock": 50,
+              "cloud": 35,
+              "humidity": 29,
+              "wind": 14
+            },
+            {
+              "id": "Haro",
+              "x": -7,
+              "y": 2,
+              "zone": "E",
+              "cost": 5,
+              "clock": -60,
+              "cloud": 63,
+              "humidity": 41,
+              "wind": 1
+            },
+            {
+              "id": "Indus",
+              "x": 10,
+              "y": 5,
+              "zone": "N",
+              "cost": 4,
+              "clock": 90,
+              "cloud": 61,
+              "humidity": 66,
+              "wind": 14
+            },
+            {
+              "id": "Jhelum",
+              "x": 4,
+              "y": 8,
+              "zone": "E",
+              "cost": 2,
+              "clock": 100,
+              "cloud": 73,
+              "humidity": 36,
+              "wind": 1
+            },
+            {
+              "id": "Kaghan",
+              "x": -2,
+              "y": 11,
+              "zone": "N",
+              "cost": 3,
+              "clock": -10,
+              "cloud": 0,
+              "humidity": 52,
+              "wind": 21
+            },
+            {
+              "id": "Loralai",
+              "x": -8,
+              "y": 15,
+              "zone": "N",
+              "cost": 2,
+              "clock": -70,
+              "cloud": 25,
+              "humidity": 62,
+              "wind": 17
+            }
+          ],
+          "hypotheses": [
+            {
+              "id": "H1",
+              "centre": -7,
+              "radius": 6,
+              "weight": 12
+            },
+            {
+              "id": "H2",
+              "centre": -5,
+              "radius": 9,
+              "weight": 16
+            },
+            {
+              "id": "H3",
+              "centre": -2,
+              "radius": 7,
+              "weight": 18
+            },
+            {
+              "id": "H4",
+              "centre": 0,
+              "radius": 10,
+              "weight": 22
+            },
+            {
+              "id": "H5",
+              "centre": 2,
+              "radius": 8,
+              "weight": 14
+            },
+            {
+              "id": "H6",
+              "centre": 6,
+              "radius": 7,
+              "weight": 11
+            },
+            {
+              "id": "H7",
+              "centre": 8,
+              "radius": 6,
+              "weight": 7
+            }
+          ]
+        },
+        "model": {
+          "version": "logit-2",
+          "selected": "logit",
+          "w": [
+            3.7715609986752536,
+            -5.097479102213751,
+            -1.167400205819812,
+            -1.1950393928934182
+          ],
+          "constant": 0.52,
+          "table": [
+            0.8757396449704142,
+            0.7309644670050761,
+            0.5222222222222223,
+            0.33152173913043476,
+            0.12352941176470589
+          ],
+          "features": [
+            "1",
+            "cloud/100",
+            "humidity/100",
+            "wind/25"
+          ],
+          "split": "1-75 fit 76-90 select 91-120 test",
+          "seed": "fixed file order",
+          "command": "npm run train",
+          "development": [
+            {
+              "name": "logit",
+              "count": 180,
+              "forecast": 0.5421536272056517,
+              "observed": 0.5277777777777778,
+              "brier": 0.17469247158173826,
+              "bands": [
+                {
+                  "count": 38,
+                  "forecast": 0.12828836110700048,
+                  "observed": 0.15789473684210525
+                },
+                {
+                  "count": 25,
+                  "forecast": 0.288456393778511,
+                  "observed": 0.36
+                },
+                {
+                  "count": 32,
+                  "forecast": 0.5024439366987785,
+                  "observed": 0.46875
+                },
+                {
+                  "count": 36,
+                  "forecast": 0.7170644870060694,
+                  "observed": 0.5833333333333334
+                },
+                {
+                  "count": 49,
+                  "forecast": 0.8899746494675336,
+                  "observed": 0.8979591836734694
+                }
+              ]
+            },
+            {
+              "name": "table",
+              "count": 180,
+              "forecast": 0.5458418252083892,
+              "observed": 0.5277777777777778,
+              "brier": 0.18543827383809258,
+              "bands": [
+                {
+                  "count": 26,
+                  "forecast": 0.12352941176470589,
+                  "observed": 0.15384615384615385
+                },
+                {
+                  "count": 38,
+                  "forecast": 0.331521739130435,
+                  "observed": 0.2894736842105263
+                },
+                {
+                  "count": 39,
+                  "forecast": 0.5222222222222223,
+                  "observed": 0.46153846153846156
+                },
+                {
+                  "count": 37,
+                  "forecast": 0.7309644670050764,
+                  "observed": 0.7837837837837838
+                },
+                {
+                  "count": 40,
+                  "forecast": 0.8757396449704151,
+                  "observed": 0.825
+                }
+              ]
+            },
+            {
+              "name": "constant",
+              "count": 180,
+              "forecast": 0.5199999999999997,
+              "observed": 0.5277777777777778,
+              "brier": 0.2492888888888894,
+              "bands": [
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 180,
+                  "forecast": 0.5199999999999997,
+                  "observed": 0.5277777777777778
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                }
+              ]
+            }
+          ],
+          "evaluation": [
+            {
+              "name": "logit",
+              "count": 360,
+              "forecast": 0.5275823288886617,
+              "observed": 0.45,
+              "brier": 0.17563697002491915,
+              "bands": [
+                {
+                  "count": 71,
+                  "forecast": 0.12070411563463496,
+                  "observed": 0.08450704225352113
+                },
+                {
+                  "count": 64,
+                  "forecast": 0.3020732711722432,
+                  "observed": 0.1875
+                },
+                {
+                  "count": 60,
+                  "forecast": 0.48833729273905313,
+                  "observed": 0.4
+                },
+                {
+                  "count": 75,
+                  "forecast": 0.7190981401129889,
+                  "observed": 0.6
+                },
+                {
+                  "count": 90,
+                  "forecast": 0.8754928751335369,
+                  "observed": 0.8333333333333334
+                }
+              ]
+            },
+            {
+              "name": "constant",
+              "count": 360,
+              "forecast": 0.5200000000000023,
+              "observed": 0.45,
+              "brier": 0.2524000000000005,
+              "bands": [
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 360,
+                  "forecast": 0.5200000000000023,
+                  "observed": 0.45
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                }
+              ]
+            },
+            {
+              "name": "table",
+              "count": 360,
+              "forecast": 0.5380547464207767,
+              "observed": 0.45,
+              "brier": 0.1905604906561516,
+              "bands": [
+                {
+                  "count": 61,
+                  "forecast": 0.12352941176470568,
+                  "observed": 0.11475409836065574
+                },
+                {
+                  "count": 68,
+                  "forecast": 0.3315217391304347,
+                  "observed": 0.25
+                },
+                {
+                  "count": 75,
+                  "forecast": 0.5222222222222228,
+                  "observed": 0.29333333333333333
+                },
+                {
+                  "count": 84,
+                  "forecast": 0.7309644670050748,
+                  "observed": 0.6904761904761905
+                },
+                {
+                  "count": 72,
+                  "forecast": 0.8757396449704156,
+                  "observed": 0.8055555555555556
+                }
+              ]
+            }
+          ],
+          "brier": 0.17563697002491915
+        },
+        "release": "241812-v2",
+        "phase": "Live",
+        "version": 3,
+        "sites": [
+          "Bannu",
+          "Dadu",
+          "Gul",
+          "Jhelum",
+          "Kaghan"
+        ],
+        "reports": [
+          {
+            "station": "Bannu",
+            "kind": "MISS",
+            "revision": 1
+          }
+        ]
+      },
+      "at": "2026-12-31T08:22:55.374Z"
+    },
+    {
+      "seq": 24,
+      "campaign": "meridian-241812",
+      "version": 4,
+      "actor": "observer",
+      "key": "e1ab616e-7b86-4761-b75b-af373675a144",
+      "command": {
+        "key": "e1ab616e-7b86-4761-b75b-af373675a144",
+        "version": 3,
+        "action": "report",
+        "station": "Dadu",
+        "kind": "HIT",
+        "revision": 1,
+        "start": -1490,
+        "end": 10
+      },
+      "snapshot": {
+        "world": {
+          "speed": 8,
+          "budget": 14,
+          "limit": 5,
+          "stations": [
+            {
+              "id": "Astore",
+              "x": -11,
+              "y": -17,
+              "zone": "W",
+              "cost": 2,
+              "clock": 40,
+              "cloud": 0,
+              "humidity": 65,
+              "wind": 9
+            },
+            {
+              "id": "Bannu",
+              "x": 6,
+              "y": -13,
+              "zone": "W",
+              "cost": 3,
+              "clock": -80,
+              "cloud": 4,
+              "humidity": 47,
+              "wind": 19
+            },
+            {
+              "id": "Chitral",
+              "x": 0,
+              "y": -10,
+              "zone": "C",
+              "cost": 4,
+              "clock": 160,
+              "cloud": 14,
+              "humidity": 45,
+              "wind": 10
+            },
+            {
+              "id": "Dadu",
+              "x": -6,
+              "y": -8,
+              "zone": "C",
+              "cost": 2,
+              "clock": 0,
+              "cloud": 30,
+              "humidity": 52,
+              "wind": 7
+            },
+            {
+              "id": "Eagle",
+              "x": 11,
+              "y": -5,
+              "zone": "W",
+              "cost": 5,
+              "clock": -30,
+              "cloud": 10,
+              "humidity": 50,
+              "wind": 2
+            },
+            {
+              "id": "Fateh",
+              "x": 5,
+              "y": -2,
+              "zone": "E",
+              "cost": 3,
+              "clock": 110,
+              "cloud": 38,
+              "humidity": 21,
+              "wind": 6
+            },
+            {
+              "id": "Gul",
+              "x": -1,
+              "y": 0,
+              "zone": "C",
+              "cost": 2,
+              "clock": 50,
+              "cloud": 35,
+              "humidity": 29,
+              "wind": 14
+            },
+            {
+              "id": "Haro",
+              "x": -7,
+              "y": 2,
+              "zone": "E",
+              "cost": 5,
+              "clock": -60,
+              "cloud": 63,
+              "humidity": 41,
+              "wind": 1
+            },
+            {
+              "id": "Indus",
+              "x": 10,
+              "y": 5,
+              "zone": "N",
+              "cost": 4,
+              "clock": 90,
+              "cloud": 61,
+              "humidity": 66,
+              "wind": 14
+            },
+            {
+              "id": "Jhelum",
+              "x": 4,
+              "y": 8,
+              "zone": "E",
+              "cost": 2,
+              "clock": 100,
+              "cloud": 73,
+              "humidity": 36,
+              "wind": 1
+            },
+            {
+              "id": "Kaghan",
+              "x": -2,
+              "y": 11,
+              "zone": "N",
+              "cost": 3,
+              "clock": -10,
+              "cloud": 0,
+              "humidity": 52,
+              "wind": 21
+            },
+            {
+              "id": "Loralai",
+              "x": -8,
+              "y": 15,
+              "zone": "N",
+              "cost": 2,
+              "clock": -70,
+              "cloud": 25,
+              "humidity": 62,
+              "wind": 17
+            }
+          ],
+          "hypotheses": [
+            {
+              "id": "H1",
+              "centre": -7,
+              "radius": 6,
+              "weight": 12
+            },
+            {
+              "id": "H2",
+              "centre": -5,
+              "radius": 9,
+              "weight": 16
+            },
+            {
+              "id": "H3",
+              "centre": -2,
+              "radius": 7,
+              "weight": 18
+            },
+            {
+              "id": "H4",
+              "centre": 0,
+              "radius": 10,
+              "weight": 22
+            },
+            {
+              "id": "H5",
+              "centre": 2,
+              "radius": 8,
+              "weight": 14
+            },
+            {
+              "id": "H6",
+              "centre": 6,
+              "radius": 7,
+              "weight": 11
+            },
+            {
+              "id": "H7",
+              "centre": 8,
+              "radius": 6,
+              "weight": 7
+            }
+          ]
+        },
+        "model": {
+          "version": "logit-2",
+          "selected": "logit",
+          "w": [
+            3.7715609986752536,
+            -5.097479102213751,
+            -1.167400205819812,
+            -1.1950393928934182
+          ],
+          "constant": 0.52,
+          "table": [
+            0.8757396449704142,
+            0.7309644670050761,
+            0.5222222222222223,
+            0.33152173913043476,
+            0.12352941176470589
+          ],
+          "features": [
+            "1",
+            "cloud/100",
+            "humidity/100",
+            "wind/25"
+          ],
+          "split": "1-75 fit 76-90 select 91-120 test",
+          "seed": "fixed file order",
+          "command": "npm run train",
+          "development": [
+            {
+              "name": "logit",
+              "count": 180,
+              "forecast": 0.5421536272056517,
+              "observed": 0.5277777777777778,
+              "brier": 0.17469247158173826,
+              "bands": [
+                {
+                  "count": 38,
+                  "forecast": 0.12828836110700048,
+                  "observed": 0.15789473684210525
+                },
+                {
+                  "count": 25,
+                  "forecast": 0.288456393778511,
+                  "observed": 0.36
+                },
+                {
+                  "count": 32,
+                  "forecast": 0.5024439366987785,
+                  "observed": 0.46875
+                },
+                {
+                  "count": 36,
+                  "forecast": 0.7170644870060694,
+                  "observed": 0.5833333333333334
+                },
+                {
+                  "count": 49,
+                  "forecast": 0.8899746494675336,
+                  "observed": 0.8979591836734694
+                }
+              ]
+            },
+            {
+              "name": "table",
+              "count": 180,
+              "forecast": 0.5458418252083892,
+              "observed": 0.5277777777777778,
+              "brier": 0.18543827383809258,
+              "bands": [
+                {
+                  "count": 26,
+                  "forecast": 0.12352941176470589,
+                  "observed": 0.15384615384615385
+                },
+                {
+                  "count": 38,
+                  "forecast": 0.331521739130435,
+                  "observed": 0.2894736842105263
+                },
+                {
+                  "count": 39,
+                  "forecast": 0.5222222222222223,
+                  "observed": 0.46153846153846156
+                },
+                {
+                  "count": 37,
+                  "forecast": 0.7309644670050764,
+                  "observed": 0.7837837837837838
+                },
+                {
+                  "count": 40,
+                  "forecast": 0.8757396449704151,
+                  "observed": 0.825
+                }
+              ]
+            },
+            {
+              "name": "constant",
+              "count": 180,
+              "forecast": 0.5199999999999997,
+              "observed": 0.5277777777777778,
+              "brier": 0.2492888888888894,
+              "bands": [
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 180,
+                  "forecast": 0.5199999999999997,
+                  "observed": 0.5277777777777778
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                }
+              ]
+            }
+          ],
+          "evaluation": [
+            {
+              "name": "logit",
+              "count": 360,
+              "forecast": 0.5275823288886617,
+              "observed": 0.45,
+              "brier": 0.17563697002491915,
+              "bands": [
+                {
+                  "count": 71,
+                  "forecast": 0.12070411563463496,
+                  "observed": 0.08450704225352113
+                },
+                {
+                  "count": 64,
+                  "forecast": 0.3020732711722432,
+                  "observed": 0.1875
+                },
+                {
+                  "count": 60,
+                  "forecast": 0.48833729273905313,
+                  "observed": 0.4
+                },
+                {
+                  "count": 75,
+                  "forecast": 0.7190981401129889,
+                  "observed": 0.6
+                },
+                {
+                  "count": 90,
+                  "forecast": 0.8754928751335369,
+                  "observed": 0.8333333333333334
+                }
+              ]
+            },
+            {
+              "name": "constant",
+              "count": 360,
+              "forecast": 0.5200000000000023,
+              "observed": 0.45,
+              "brier": 0.2524000000000005,
+              "bands": [
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 360,
+                  "forecast": 0.5200000000000023,
+                  "observed": 0.45
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                }
+              ]
+            },
+            {
+              "name": "table",
+              "count": 360,
+              "forecast": 0.5380547464207767,
+              "observed": 0.45,
+              "brier": 0.1905604906561516,
+              "bands": [
+                {
+                  "count": 61,
+                  "forecast": 0.12352941176470568,
+                  "observed": 0.11475409836065574
+                },
+                {
+                  "count": 68,
+                  "forecast": 0.3315217391304347,
+                  "observed": 0.25
+                },
+                {
+                  "count": 75,
+                  "forecast": 0.5222222222222228,
+                  "observed": 0.29333333333333333
+                },
+                {
+                  "count": 84,
+                  "forecast": 0.7309644670050748,
+                  "observed": 0.6904761904761905
+                },
+                {
+                  "count": 72,
+                  "forecast": 0.8757396449704156,
+                  "observed": 0.8055555555555556
+                }
+              ]
+            }
+          ],
+          "brier": 0.17563697002491915
+        },
+        "release": "241812-v2",
+        "phase": "Live",
+        "version": 4,
+        "sites": [
+          "Bannu",
+          "Dadu",
+          "Gul",
+          "Jhelum",
+          "Kaghan"
+        ],
+        "reports": [
+          {
+            "station": "Bannu",
+            "kind": "MISS",
+            "revision": 1
+          },
+          {
+            "station": "Dadu",
+            "kind": "HIT",
+            "revision": 1,
+            "start": -1490,
+            "end": 10
+          }
+        ]
+      },
+      "at": "2026-12-31T08:22:55.385Z"
+    },
+    {
+      "seq": 25,
+      "campaign": "meridian-241812",
+      "version": 5,
+      "actor": "observer",
+      "key": "9846a059-0f08-4df1-a1b0-61ccea7c80da",
+      "command": {
+        "key": "9846a059-0f08-4df1-a1b0-61ccea7c80da",
+        "version": 4,
+        "action": "report",
+        "station": "Gul",
+        "kind": "CLOUD",
+        "revision": 1
+      },
+      "snapshot": {
+        "world": {
+          "speed": 8,
+          "budget": 14,
+          "limit": 5,
+          "stations": [
+            {
+              "id": "Astore",
+              "x": -11,
+              "y": -17,
+              "zone": "W",
+              "cost": 2,
+              "clock": 40,
+              "cloud": 0,
+              "humidity": 65,
+              "wind": 9
+            },
+            {
+              "id": "Bannu",
+              "x": 6,
+              "y": -13,
+              "zone": "W",
+              "cost": 3,
+              "clock": -80,
+              "cloud": 4,
+              "humidity": 47,
+              "wind": 19
+            },
+            {
+              "id": "Chitral",
+              "x": 0,
+              "y": -10,
+              "zone": "C",
+              "cost": 4,
+              "clock": 160,
+              "cloud": 14,
+              "humidity": 45,
+              "wind": 10
+            },
+            {
+              "id": "Dadu",
+              "x": -6,
+              "y": -8,
+              "zone": "C",
+              "cost": 2,
+              "clock": 0,
+              "cloud": 30,
+              "humidity": 52,
+              "wind": 7
+            },
+            {
+              "id": "Eagle",
+              "x": 11,
+              "y": -5,
+              "zone": "W",
+              "cost": 5,
+              "clock": -30,
+              "cloud": 10,
+              "humidity": 50,
+              "wind": 2
+            },
+            {
+              "id": "Fateh",
+              "x": 5,
+              "y": -2,
+              "zone": "E",
+              "cost": 3,
+              "clock": 110,
+              "cloud": 38,
+              "humidity": 21,
+              "wind": 6
+            },
+            {
+              "id": "Gul",
+              "x": -1,
+              "y": 0,
+              "zone": "C",
+              "cost": 2,
+              "clock": 50,
+              "cloud": 35,
+              "humidity": 29,
+              "wind": 14
+            },
+            {
+              "id": "Haro",
+              "x": -7,
+              "y": 2,
+              "zone": "E",
+              "cost": 5,
+              "clock": -60,
+              "cloud": 63,
+              "humidity": 41,
+              "wind": 1
+            },
+            {
+              "id": "Indus",
+              "x": 10,
+              "y": 5,
+              "zone": "N",
+              "cost": 4,
+              "clock": 90,
+              "cloud": 61,
+              "humidity": 66,
+              "wind": 14
+            },
+            {
+              "id": "Jhelum",
+              "x": 4,
+              "y": 8,
+              "zone": "E",
+              "cost": 2,
+              "clock": 100,
+              "cloud": 73,
+              "humidity": 36,
+              "wind": 1
+            },
+            {
+              "id": "Kaghan",
+              "x": -2,
+              "y": 11,
+              "zone": "N",
+              "cost": 3,
+              "clock": -10,
+              "cloud": 0,
+              "humidity": 52,
+              "wind": 21
+            },
+            {
+              "id": "Loralai",
+              "x": -8,
+              "y": 15,
+              "zone": "N",
+              "cost": 2,
+              "clock": -70,
+              "cloud": 25,
+              "humidity": 62,
+              "wind": 17
+            }
+          ],
+          "hypotheses": [
+            {
+              "id": "H1",
+              "centre": -7,
+              "radius": 6,
+              "weight": 12
+            },
+            {
+              "id": "H2",
+              "centre": -5,
+              "radius": 9,
+              "weight": 16
+            },
+            {
+              "id": "H3",
+              "centre": -2,
+              "radius": 7,
+              "weight": 18
+            },
+            {
+              "id": "H4",
+              "centre": 0,
+              "radius": 10,
+              "weight": 22
+            },
+            {
+              "id": "H5",
+              "centre": 2,
+              "radius": 8,
+              "weight": 14
+            },
+            {
+              "id": "H6",
+              "centre": 6,
+              "radius": 7,
+              "weight": 11
+            },
+            {
+              "id": "H7",
+              "centre": 8,
+              "radius": 6,
+              "weight": 7
+            }
+          ]
+        },
+        "model": {
+          "version": "logit-2",
+          "selected": "logit",
+          "w": [
+            3.7715609986752536,
+            -5.097479102213751,
+            -1.167400205819812,
+            -1.1950393928934182
+          ],
+          "constant": 0.52,
+          "table": [
+            0.8757396449704142,
+            0.7309644670050761,
+            0.5222222222222223,
+            0.33152173913043476,
+            0.12352941176470589
+          ],
+          "features": [
+            "1",
+            "cloud/100",
+            "humidity/100",
+            "wind/25"
+          ],
+          "split": "1-75 fit 76-90 select 91-120 test",
+          "seed": "fixed file order",
+          "command": "npm run train",
+          "development": [
+            {
+              "name": "logit",
+              "count": 180,
+              "forecast": 0.5421536272056517,
+              "observed": 0.5277777777777778,
+              "brier": 0.17469247158173826,
+              "bands": [
+                {
+                  "count": 38,
+                  "forecast": 0.12828836110700048,
+                  "observed": 0.15789473684210525
+                },
+                {
+                  "count": 25,
+                  "forecast": 0.288456393778511,
+                  "observed": 0.36
+                },
+                {
+                  "count": 32,
+                  "forecast": 0.5024439366987785,
+                  "observed": 0.46875
+                },
+                {
+                  "count": 36,
+                  "forecast": 0.7170644870060694,
+                  "observed": 0.5833333333333334
+                },
+                {
+                  "count": 49,
+                  "forecast": 0.8899746494675336,
+                  "observed": 0.8979591836734694
+                }
+              ]
+            },
+            {
+              "name": "table",
+              "count": 180,
+              "forecast": 0.5458418252083892,
+              "observed": 0.5277777777777778,
+              "brier": 0.18543827383809258,
+              "bands": [
+                {
+                  "count": 26,
+                  "forecast": 0.12352941176470589,
+                  "observed": 0.15384615384615385
+                },
+                {
+                  "count": 38,
+                  "forecast": 0.331521739130435,
+                  "observed": 0.2894736842105263
+                },
+                {
+                  "count": 39,
+                  "forecast": 0.5222222222222223,
+                  "observed": 0.46153846153846156
+                },
+                {
+                  "count": 37,
+                  "forecast": 0.7309644670050764,
+                  "observed": 0.7837837837837838
+                },
+                {
+                  "count": 40,
+                  "forecast": 0.8757396449704151,
+                  "observed": 0.825
+                }
+              ]
+            },
+            {
+              "name": "constant",
+              "count": 180,
+              "forecast": 0.5199999999999997,
+              "observed": 0.5277777777777778,
+              "brier": 0.2492888888888894,
+              "bands": [
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 180,
+                  "forecast": 0.5199999999999997,
+                  "observed": 0.5277777777777778
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                }
+              ]
+            }
+          ],
+          "evaluation": [
+            {
+              "name": "logit",
+              "count": 360,
+              "forecast": 0.5275823288886617,
+              "observed": 0.45,
+              "brier": 0.17563697002491915,
+              "bands": [
+                {
+                  "count": 71,
+                  "forecast": 0.12070411563463496,
+                  "observed": 0.08450704225352113
+                },
+                {
+                  "count": 64,
+                  "forecast": 0.3020732711722432,
+                  "observed": 0.1875
+                },
+                {
+                  "count": 60,
+                  "forecast": 0.48833729273905313,
+                  "observed": 0.4
+                },
+                {
+                  "count": 75,
+                  "forecast": 0.7190981401129889,
+                  "observed": 0.6
+                },
+                {
+                  "count": 90,
+                  "forecast": 0.8754928751335369,
+                  "observed": 0.8333333333333334
+                }
+              ]
+            },
+            {
+              "name": "constant",
+              "count": 360,
+              "forecast": 0.5200000000000023,
+              "observed": 0.45,
+              "brier": 0.2524000000000005,
+              "bands": [
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 360,
+                  "forecast": 0.5200000000000023,
+                  "observed": 0.45
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                }
+              ]
+            },
+            {
+              "name": "table",
+              "count": 360,
+              "forecast": 0.5380547464207767,
+              "observed": 0.45,
+              "brier": 0.1905604906561516,
+              "bands": [
+                {
+                  "count": 61,
+                  "forecast": 0.12352941176470568,
+                  "observed": 0.11475409836065574
+                },
+                {
+                  "count": 68,
+                  "forecast": 0.3315217391304347,
+                  "observed": 0.25
+                },
+                {
+                  "count": 75,
+                  "forecast": 0.5222222222222228,
+                  "observed": 0.29333333333333333
+                },
+                {
+                  "count": 84,
+                  "forecast": 0.7309644670050748,
+                  "observed": 0.6904761904761905
+                },
+                {
+                  "count": 72,
+                  "forecast": 0.8757396449704156,
+                  "observed": 0.8055555555555556
+                }
+              ]
+            }
+          ],
+          "brier": 0.17563697002491915
+        },
+        "release": "241812-v2",
+        "phase": "Live",
+        "version": 5,
+        "sites": [
+          "Bannu",
+          "Dadu",
+          "Gul",
+          "Jhelum",
+          "Kaghan"
+        ],
+        "reports": [
+          {
+            "station": "Bannu",
+            "kind": "MISS",
+            "revision": 1
+          },
+          {
+            "station": "Dadu",
+            "kind": "HIT",
+            "revision": 1,
+            "start": -1490,
+            "end": 10
+          },
+          {
+            "station": "Gul",
+            "kind": "CLOUD",
+            "revision": 1
+          }
+        ]
+      },
+      "at": "2026-12-31T08:22:55.392Z"
+    },
+    {
+      "seq": 26,
+      "campaign": "meridian-241812",
+      "version": 6,
+      "actor": "observer",
+      "key": "49cc8d39-3c62-4374-8800-4c86ddc7d1e3",
+      "command": {
+        "key": "49cc8d39-3c62-4374-8800-4c86ddc7d1e3",
+        "version": 5,
+        "action": "report",
+        "station": "Jhelum",
+        "kind": "HIT",
+        "revision": 1,
+        "start": -140,
+        "end": 1340
+      },
+      "snapshot": {
+        "world": {
+          "speed": 8,
+          "budget": 14,
+          "limit": 5,
+          "stations": [
+            {
+              "id": "Astore",
+              "x": -11,
+              "y": -17,
+              "zone": "W",
+              "cost": 2,
+              "clock": 40,
+              "cloud": 0,
+              "humidity": 65,
+              "wind": 9
+            },
+            {
+              "id": "Bannu",
+              "x": 6,
+              "y": -13,
+              "zone": "W",
+              "cost": 3,
+              "clock": -80,
+              "cloud": 4,
+              "humidity": 47,
+              "wind": 19
+            },
+            {
+              "id": "Chitral",
+              "x": 0,
+              "y": -10,
+              "zone": "C",
+              "cost": 4,
+              "clock": 160,
+              "cloud": 14,
+              "humidity": 45,
+              "wind": 10
+            },
+            {
+              "id": "Dadu",
+              "x": -6,
+              "y": -8,
+              "zone": "C",
+              "cost": 2,
+              "clock": 0,
+              "cloud": 30,
+              "humidity": 52,
+              "wind": 7
+            },
+            {
+              "id": "Eagle",
+              "x": 11,
+              "y": -5,
+              "zone": "W",
+              "cost": 5,
+              "clock": -30,
+              "cloud": 10,
+              "humidity": 50,
+              "wind": 2
+            },
+            {
+              "id": "Fateh",
+              "x": 5,
+              "y": -2,
+              "zone": "E",
+              "cost": 3,
+              "clock": 110,
+              "cloud": 38,
+              "humidity": 21,
+              "wind": 6
+            },
+            {
+              "id": "Gul",
+              "x": -1,
+              "y": 0,
+              "zone": "C",
+              "cost": 2,
+              "clock": 50,
+              "cloud": 35,
+              "humidity": 29,
+              "wind": 14
+            },
+            {
+              "id": "Haro",
+              "x": -7,
+              "y": 2,
+              "zone": "E",
+              "cost": 5,
+              "clock": -60,
+              "cloud": 63,
+              "humidity": 41,
+              "wind": 1
+            },
+            {
+              "id": "Indus",
+              "x": 10,
+              "y": 5,
+              "zone": "N",
+              "cost": 4,
+              "clock": 90,
+              "cloud": 61,
+              "humidity": 66,
+              "wind": 14
+            },
+            {
+              "id": "Jhelum",
+              "x": 4,
+              "y": 8,
+              "zone": "E",
+              "cost": 2,
+              "clock": 100,
+              "cloud": 73,
+              "humidity": 36,
+              "wind": 1
+            },
+            {
+              "id": "Kaghan",
+              "x": -2,
+              "y": 11,
+              "zone": "N",
+              "cost": 3,
+              "clock": -10,
+              "cloud": 0,
+              "humidity": 52,
+              "wind": 21
+            },
+            {
+              "id": "Loralai",
+              "x": -8,
+              "y": 15,
+              "zone": "N",
+              "cost": 2,
+              "clock": -70,
+              "cloud": 25,
+              "humidity": 62,
+              "wind": 17
+            }
+          ],
+          "hypotheses": [
+            {
+              "id": "H1",
+              "centre": -7,
+              "radius": 6,
+              "weight": 12
+            },
+            {
+              "id": "H2",
+              "centre": -5,
+              "radius": 9,
+              "weight": 16
+            },
+            {
+              "id": "H3",
+              "centre": -2,
+              "radius": 7,
+              "weight": 18
+            },
+            {
+              "id": "H4",
+              "centre": 0,
+              "radius": 10,
+              "weight": 22
+            },
+            {
+              "id": "H5",
+              "centre": 2,
+              "radius": 8,
+              "weight": 14
+            },
+            {
+              "id": "H6",
+              "centre": 6,
+              "radius": 7,
+              "weight": 11
+            },
+            {
+              "id": "H7",
+              "centre": 8,
+              "radius": 6,
+              "weight": 7
+            }
+          ]
+        },
+        "model": {
+          "version": "logit-2",
+          "selected": "logit",
+          "w": [
+            3.7715609986752536,
+            -5.097479102213751,
+            -1.167400205819812,
+            -1.1950393928934182
+          ],
+          "constant": 0.52,
+          "table": [
+            0.8757396449704142,
+            0.7309644670050761,
+            0.5222222222222223,
+            0.33152173913043476,
+            0.12352941176470589
+          ],
+          "features": [
+            "1",
+            "cloud/100",
+            "humidity/100",
+            "wind/25"
+          ],
+          "split": "1-75 fit 76-90 select 91-120 test",
+          "seed": "fixed file order",
+          "command": "npm run train",
+          "development": [
+            {
+              "name": "logit",
+              "count": 180,
+              "forecast": 0.5421536272056517,
+              "observed": 0.5277777777777778,
+              "brier": 0.17469247158173826,
+              "bands": [
+                {
+                  "count": 38,
+                  "forecast": 0.12828836110700048,
+                  "observed": 0.15789473684210525
+                },
+                {
+                  "count": 25,
+                  "forecast": 0.288456393778511,
+                  "observed": 0.36
+                },
+                {
+                  "count": 32,
+                  "forecast": 0.5024439366987785,
+                  "observed": 0.46875
+                },
+                {
+                  "count": 36,
+                  "forecast": 0.7170644870060694,
+                  "observed": 0.5833333333333334
+                },
+                {
+                  "count": 49,
+                  "forecast": 0.8899746494675336,
+                  "observed": 0.8979591836734694
+                }
+              ]
+            },
+            {
+              "name": "table",
+              "count": 180,
+              "forecast": 0.5458418252083892,
+              "observed": 0.5277777777777778,
+              "brier": 0.18543827383809258,
+              "bands": [
+                {
+                  "count": 26,
+                  "forecast": 0.12352941176470589,
+                  "observed": 0.15384615384615385
+                },
+                {
+                  "count": 38,
+                  "forecast": 0.331521739130435,
+                  "observed": 0.2894736842105263
+                },
+                {
+                  "count": 39,
+                  "forecast": 0.5222222222222223,
+                  "observed": 0.46153846153846156
+                },
+                {
+                  "count": 37,
+                  "forecast": 0.7309644670050764,
+                  "observed": 0.7837837837837838
+                },
+                {
+                  "count": 40,
+                  "forecast": 0.8757396449704151,
+                  "observed": 0.825
+                }
+              ]
+            },
+            {
+              "name": "constant",
+              "count": 180,
+              "forecast": 0.5199999999999997,
+              "observed": 0.5277777777777778,
+              "brier": 0.2492888888888894,
+              "bands": [
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 180,
+                  "forecast": 0.5199999999999997,
+                  "observed": 0.5277777777777778
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                }
+              ]
+            }
+          ],
+          "evaluation": [
+            {
+              "name": "logit",
+              "count": 360,
+              "forecast": 0.5275823288886617,
+              "observed": 0.45,
+              "brier": 0.17563697002491915,
+              "bands": [
+                {
+                  "count": 71,
+                  "forecast": 0.12070411563463496,
+                  "observed": 0.08450704225352113
+                },
+                {
+                  "count": 64,
+                  "forecast": 0.3020732711722432,
+                  "observed": 0.1875
+                },
+                {
+                  "count": 60,
+                  "forecast": 0.48833729273905313,
+                  "observed": 0.4
+                },
+                {
+                  "count": 75,
+                  "forecast": 0.7190981401129889,
+                  "observed": 0.6
+                },
+                {
+                  "count": 90,
+                  "forecast": 0.8754928751335369,
+                  "observed": 0.8333333333333334
+                }
+              ]
+            },
+            {
+              "name": "constant",
+              "count": 360,
+              "forecast": 0.5200000000000023,
+              "observed": 0.45,
+              "brier": 0.2524000000000005,
+              "bands": [
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 360,
+                  "forecast": 0.5200000000000023,
+                  "observed": 0.45
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                }
+              ]
+            },
+            {
+              "name": "table",
+              "count": 360,
+              "forecast": 0.5380547464207767,
+              "observed": 0.45,
+              "brier": 0.1905604906561516,
+              "bands": [
+                {
+                  "count": 61,
+                  "forecast": 0.12352941176470568,
+                  "observed": 0.11475409836065574
+                },
+                {
+                  "count": 68,
+                  "forecast": 0.3315217391304347,
+                  "observed": 0.25
+                },
+                {
+                  "count": 75,
+                  "forecast": 0.5222222222222228,
+                  "observed": 0.29333333333333333
+                },
+                {
+                  "count": 84,
+                  "forecast": 0.7309644670050748,
+                  "observed": 0.6904761904761905
+                },
+                {
+                  "count": 72,
+                  "forecast": 0.8757396449704156,
+                  "observed": 0.8055555555555556
+                }
+              ]
+            }
+          ],
+          "brier": 0.17563697002491915
+        },
+        "release": "241812-v2",
+        "phase": "Live",
+        "version": 6,
+        "sites": [
+          "Bannu",
+          "Dadu",
+          "Gul",
+          "Jhelum",
+          "Kaghan"
+        ],
+        "reports": [
+          {
+            "station": "Bannu",
+            "kind": "MISS",
+            "revision": 1
+          },
+          {
+            "station": "Dadu",
+            "kind": "HIT",
+            "revision": 1,
+            "start": -1490,
+            "end": 10
+          },
+          {
+            "station": "Gul",
+            "kind": "CLOUD",
+            "revision": 1
+          },
+          {
+            "station": "Jhelum",
+            "kind": "HIT",
+            "revision": 1,
+            "start": -140,
+            "end": 1340
+          }
+        ]
+      },
+      "at": "2026-12-31T08:22:55.402Z"
+    },
+    {
+      "seq": 27,
+      "campaign": "meridian-241812",
+      "version": 7,
+      "actor": "observer",
+      "key": "5a103dfc-a8de-4745-93f6-8648c96b06a9",
+      "command": {
+        "key": "5a103dfc-a8de-4745-93f6-8648c96b06a9",
+        "version": 6,
+        "action": "report",
+        "station": "Kaghan",
+        "kind": "MISS",
+        "revision": 1
+      },
+      "snapshot": {
+        "world": {
+          "speed": 8,
+          "budget": 14,
+          "limit": 5,
+          "stations": [
+            {
+              "id": "Astore",
+              "x": -11,
+              "y": -17,
+              "zone": "W",
+              "cost": 2,
+              "clock": 40,
+              "cloud": 0,
+              "humidity": 65,
+              "wind": 9
+            },
+            {
+              "id": "Bannu",
+              "x": 6,
+              "y": -13,
+              "zone": "W",
+              "cost": 3,
+              "clock": -80,
+              "cloud": 4,
+              "humidity": 47,
+              "wind": 19
+            },
+            {
+              "id": "Chitral",
+              "x": 0,
+              "y": -10,
+              "zone": "C",
+              "cost": 4,
+              "clock": 160,
+              "cloud": 14,
+              "humidity": 45,
+              "wind": 10
+            },
+            {
+              "id": "Dadu",
+              "x": -6,
+              "y": -8,
+              "zone": "C",
+              "cost": 2,
+              "clock": 0,
+              "cloud": 30,
+              "humidity": 52,
+              "wind": 7
+            },
+            {
+              "id": "Eagle",
+              "x": 11,
+              "y": -5,
+              "zone": "W",
+              "cost": 5,
+              "clock": -30,
+              "cloud": 10,
+              "humidity": 50,
+              "wind": 2
+            },
+            {
+              "id": "Fateh",
+              "x": 5,
+              "y": -2,
+              "zone": "E",
+              "cost": 3,
+              "clock": 110,
+              "cloud": 38,
+              "humidity": 21,
+              "wind": 6
+            },
+            {
+              "id": "Gul",
+              "x": -1,
+              "y": 0,
+              "zone": "C",
+              "cost": 2,
+              "clock": 50,
+              "cloud": 35,
+              "humidity": 29,
+              "wind": 14
+            },
+            {
+              "id": "Haro",
+              "x": -7,
+              "y": 2,
+              "zone": "E",
+              "cost": 5,
+              "clock": -60,
+              "cloud": 63,
+              "humidity": 41,
+              "wind": 1
+            },
+            {
+              "id": "Indus",
+              "x": 10,
+              "y": 5,
+              "zone": "N",
+              "cost": 4,
+              "clock": 90,
+              "cloud": 61,
+              "humidity": 66,
+              "wind": 14
+            },
+            {
+              "id": "Jhelum",
+              "x": 4,
+              "y": 8,
+              "zone": "E",
+              "cost": 2,
+              "clock": 100,
+              "cloud": 73,
+              "humidity": 36,
+              "wind": 1
+            },
+            {
+              "id": "Kaghan",
+              "x": -2,
+              "y": 11,
+              "zone": "N",
+              "cost": 3,
+              "clock": -10,
+              "cloud": 0,
+              "humidity": 52,
+              "wind": 21
+            },
+            {
+              "id": "Loralai",
+              "x": -8,
+              "y": 15,
+              "zone": "N",
+              "cost": 2,
+              "clock": -70,
+              "cloud": 25,
+              "humidity": 62,
+              "wind": 17
+            }
+          ],
+          "hypotheses": [
+            {
+              "id": "H1",
+              "centre": -7,
+              "radius": 6,
+              "weight": 12
+            },
+            {
+              "id": "H2",
+              "centre": -5,
+              "radius": 9,
+              "weight": 16
+            },
+            {
+              "id": "H3",
+              "centre": -2,
+              "radius": 7,
+              "weight": 18
+            },
+            {
+              "id": "H4",
+              "centre": 0,
+              "radius": 10,
+              "weight": 22
+            },
+            {
+              "id": "H5",
+              "centre": 2,
+              "radius": 8,
+              "weight": 14
+            },
+            {
+              "id": "H6",
+              "centre": 6,
+              "radius": 7,
+              "weight": 11
+            },
+            {
+              "id": "H7",
+              "centre": 8,
+              "radius": 6,
+              "weight": 7
+            }
+          ]
+        },
+        "model": {
+          "version": "logit-2",
+          "selected": "logit",
+          "w": [
+            3.7715609986752536,
+            -5.097479102213751,
+            -1.167400205819812,
+            -1.1950393928934182
+          ],
+          "constant": 0.52,
+          "table": [
+            0.8757396449704142,
+            0.7309644670050761,
+            0.5222222222222223,
+            0.33152173913043476,
+            0.12352941176470589
+          ],
+          "features": [
+            "1",
+            "cloud/100",
+            "humidity/100",
+            "wind/25"
+          ],
+          "split": "1-75 fit 76-90 select 91-120 test",
+          "seed": "fixed file order",
+          "command": "npm run train",
+          "development": [
+            {
+              "name": "logit",
+              "count": 180,
+              "forecast": 0.5421536272056517,
+              "observed": 0.5277777777777778,
+              "brier": 0.17469247158173826,
+              "bands": [
+                {
+                  "count": 38,
+                  "forecast": 0.12828836110700048,
+                  "observed": 0.15789473684210525
+                },
+                {
+                  "count": 25,
+                  "forecast": 0.288456393778511,
+                  "observed": 0.36
+                },
+                {
+                  "count": 32,
+                  "forecast": 0.5024439366987785,
+                  "observed": 0.46875
+                },
+                {
+                  "count": 36,
+                  "forecast": 0.7170644870060694,
+                  "observed": 0.5833333333333334
+                },
+                {
+                  "count": 49,
+                  "forecast": 0.8899746494675336,
+                  "observed": 0.8979591836734694
+                }
+              ]
+            },
+            {
+              "name": "table",
+              "count": 180,
+              "forecast": 0.5458418252083892,
+              "observed": 0.5277777777777778,
+              "brier": 0.18543827383809258,
+              "bands": [
+                {
+                  "count": 26,
+                  "forecast": 0.12352941176470589,
+                  "observed": 0.15384615384615385
+                },
+                {
+                  "count": 38,
+                  "forecast": 0.331521739130435,
+                  "observed": 0.2894736842105263
+                },
+                {
+                  "count": 39,
+                  "forecast": 0.5222222222222223,
+                  "observed": 0.46153846153846156
+                },
+                {
+                  "count": 37,
+                  "forecast": 0.7309644670050764,
+                  "observed": 0.7837837837837838
+                },
+                {
+                  "count": 40,
+                  "forecast": 0.8757396449704151,
+                  "observed": 0.825
+                }
+              ]
+            },
+            {
+              "name": "constant",
+              "count": 180,
+              "forecast": 0.5199999999999997,
+              "observed": 0.5277777777777778,
+              "brier": 0.2492888888888894,
+              "bands": [
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 180,
+                  "forecast": 0.5199999999999997,
+                  "observed": 0.5277777777777778
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                }
+              ]
+            }
+          ],
+          "evaluation": [
+            {
+              "name": "logit",
+              "count": 360,
+              "forecast": 0.5275823288886617,
+              "observed": 0.45,
+              "brier": 0.17563697002491915,
+              "bands": [
+                {
+                  "count": 71,
+                  "forecast": 0.12070411563463496,
+                  "observed": 0.08450704225352113
+                },
+                {
+                  "count": 64,
+                  "forecast": 0.3020732711722432,
+                  "observed": 0.1875
+                },
+                {
+                  "count": 60,
+                  "forecast": 0.48833729273905313,
+                  "observed": 0.4
+                },
+                {
+                  "count": 75,
+                  "forecast": 0.7190981401129889,
+                  "observed": 0.6
+                },
+                {
+                  "count": 90,
+                  "forecast": 0.8754928751335369,
+                  "observed": 0.8333333333333334
+                }
+              ]
+            },
+            {
+              "name": "constant",
+              "count": 360,
+              "forecast": 0.5200000000000023,
+              "observed": 0.45,
+              "brier": 0.2524000000000005,
+              "bands": [
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 360,
+                  "forecast": 0.5200000000000023,
+                  "observed": 0.45
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                }
+              ]
+            },
+            {
+              "name": "table",
+              "count": 360,
+              "forecast": 0.5380547464207767,
+              "observed": 0.45,
+              "brier": 0.1905604906561516,
+              "bands": [
+                {
+                  "count": 61,
+                  "forecast": 0.12352941176470568,
+                  "observed": 0.11475409836065574
+                },
+                {
+                  "count": 68,
+                  "forecast": 0.3315217391304347,
+                  "observed": 0.25
+                },
+                {
+                  "count": 75,
+                  "forecast": 0.5222222222222228,
+                  "observed": 0.29333333333333333
+                },
+                {
+                  "count": 84,
+                  "forecast": 0.7309644670050748,
+                  "observed": 0.6904761904761905
+                },
+                {
+                  "count": 72,
+                  "forecast": 0.8757396449704156,
+                  "observed": 0.8055555555555556
+                }
+              ]
+            }
+          ],
+          "brier": 0.17563697002491915
+        },
+        "release": "241812-v2",
+        "phase": "Live",
+        "version": 7,
+        "sites": [
+          "Bannu",
+          "Dadu",
+          "Gul",
+          "Jhelum",
+          "Kaghan"
+        ],
+        "reports": [
+          {
+            "station": "Bannu",
+            "kind": "MISS",
+            "revision": 1
+          },
+          {
+            "station": "Dadu",
+            "kind": "HIT",
+            "revision": 1,
+            "start": -1490,
+            "end": 10
+          },
+          {
+            "station": "Gul",
+            "kind": "CLOUD",
+            "revision": 1
+          },
+          {
+            "station": "Jhelum",
+            "kind": "HIT",
+            "revision": 1,
+            "start": -140,
+            "end": 1340
+          },
+          {
+            "station": "Kaghan",
+            "kind": "MISS",
+            "revision": 1
+          }
+        ]
+      },
+      "at": "2026-12-31T08:22:55.411Z"
+    },
+    {
+      "seq": 28,
+      "campaign": "meridian-241812",
+      "version": 8,
+      "actor": "observer",
+      "key": "d1f3c747-89bf-4524-83d5-1d60aa0c2b99",
+      "command": {
+        "key": "d1f3c747-89bf-4524-83d5-1d60aa0c2b99",
+        "version": 7,
+        "action": "report",
+        "station": "Gul",
+        "kind": "HIT",
+        "revision": 2,
+        "start": -1325,
+        "end": 1175
+      },
+      "snapshot": {
+        "world": {
+          "speed": 8,
+          "budget": 14,
+          "limit": 5,
+          "stations": [
+            {
+              "id": "Astore",
+              "x": -11,
+              "y": -17,
+              "zone": "W",
+              "cost": 2,
+              "clock": 40,
+              "cloud": 0,
+              "humidity": 65,
+              "wind": 9
+            },
+            {
+              "id": "Bannu",
+              "x": 6,
+              "y": -13,
+              "zone": "W",
+              "cost": 3,
+              "clock": -80,
+              "cloud": 4,
+              "humidity": 47,
+              "wind": 19
+            },
+            {
+              "id": "Chitral",
+              "x": 0,
+              "y": -10,
+              "zone": "C",
+              "cost": 4,
+              "clock": 160,
+              "cloud": 14,
+              "humidity": 45,
+              "wind": 10
+            },
+            {
+              "id": "Dadu",
+              "x": -6,
+              "y": -8,
+              "zone": "C",
+              "cost": 2,
+              "clock": 0,
+              "cloud": 30,
+              "humidity": 52,
+              "wind": 7
+            },
+            {
+              "id": "Eagle",
+              "x": 11,
+              "y": -5,
+              "zone": "W",
+              "cost": 5,
+              "clock": -30,
+              "cloud": 10,
+              "humidity": 50,
+              "wind": 2
+            },
+            {
+              "id": "Fateh",
+              "x": 5,
+              "y": -2,
+              "zone": "E",
+              "cost": 3,
+              "clock": 110,
+              "cloud": 38,
+              "humidity": 21,
+              "wind": 6
+            },
+            {
+              "id": "Gul",
+              "x": -1,
+              "y": 0,
+              "zone": "C",
+              "cost": 2,
+              "clock": 50,
+              "cloud": 35,
+              "humidity": 29,
+              "wind": 14
+            },
+            {
+              "id": "Haro",
+              "x": -7,
+              "y": 2,
+              "zone": "E",
+              "cost": 5,
+              "clock": -60,
+              "cloud": 63,
+              "humidity": 41,
+              "wind": 1
+            },
+            {
+              "id": "Indus",
+              "x": 10,
+              "y": 5,
+              "zone": "N",
+              "cost": 4,
+              "clock": 90,
+              "cloud": 61,
+              "humidity": 66,
+              "wind": 14
+            },
+            {
+              "id": "Jhelum",
+              "x": 4,
+              "y": 8,
+              "zone": "E",
+              "cost": 2,
+              "clock": 100,
+              "cloud": 73,
+              "humidity": 36,
+              "wind": 1
+            },
+            {
+              "id": "Kaghan",
+              "x": -2,
+              "y": 11,
+              "zone": "N",
+              "cost": 3,
+              "clock": -10,
+              "cloud": 0,
+              "humidity": 52,
+              "wind": 21
+            },
+            {
+              "id": "Loralai",
+              "x": -8,
+              "y": 15,
+              "zone": "N",
+              "cost": 2,
+              "clock": -70,
+              "cloud": 25,
+              "humidity": 62,
+              "wind": 17
+            }
+          ],
+          "hypotheses": [
+            {
+              "id": "H1",
+              "centre": -7,
+              "radius": 6,
+              "weight": 12
+            },
+            {
+              "id": "H2",
+              "centre": -5,
+              "radius": 9,
+              "weight": 16
+            },
+            {
+              "id": "H3",
+              "centre": -2,
+              "radius": 7,
+              "weight": 18
+            },
+            {
+              "id": "H4",
+              "centre": 0,
+              "radius": 10,
+              "weight": 22
+            },
+            {
+              "id": "H5",
+              "centre": 2,
+              "radius": 8,
+              "weight": 14
+            },
+            {
+              "id": "H6",
+              "centre": 6,
+              "radius": 7,
+              "weight": 11
+            },
+            {
+              "id": "H7",
+              "centre": 8,
+              "radius": 6,
+              "weight": 7
+            }
+          ]
+        },
+        "model": {
+          "version": "logit-2",
+          "selected": "logit",
+          "w": [
+            3.7715609986752536,
+            -5.097479102213751,
+            -1.167400205819812,
+            -1.1950393928934182
+          ],
+          "constant": 0.52,
+          "table": [
+            0.8757396449704142,
+            0.7309644670050761,
+            0.5222222222222223,
+            0.33152173913043476,
+            0.12352941176470589
+          ],
+          "features": [
+            "1",
+            "cloud/100",
+            "humidity/100",
+            "wind/25"
+          ],
+          "split": "1-75 fit 76-90 select 91-120 test",
+          "seed": "fixed file order",
+          "command": "npm run train",
+          "development": [
+            {
+              "name": "logit",
+              "count": 180,
+              "forecast": 0.5421536272056517,
+              "observed": 0.5277777777777778,
+              "brier": 0.17469247158173826,
+              "bands": [
+                {
+                  "count": 38,
+                  "forecast": 0.12828836110700048,
+                  "observed": 0.15789473684210525
+                },
+                {
+                  "count": 25,
+                  "forecast": 0.288456393778511,
+                  "observed": 0.36
+                },
+                {
+                  "count": 32,
+                  "forecast": 0.5024439366987785,
+                  "observed": 0.46875
+                },
+                {
+                  "count": 36,
+                  "forecast": 0.7170644870060694,
+                  "observed": 0.5833333333333334
+                },
+                {
+                  "count": 49,
+                  "forecast": 0.8899746494675336,
+                  "observed": 0.8979591836734694
+                }
+              ]
+            },
+            {
+              "name": "table",
+              "count": 180,
+              "forecast": 0.5458418252083892,
+              "observed": 0.5277777777777778,
+              "brier": 0.18543827383809258,
+              "bands": [
+                {
+                  "count": 26,
+                  "forecast": 0.12352941176470589,
+                  "observed": 0.15384615384615385
+                },
+                {
+                  "count": 38,
+                  "forecast": 0.331521739130435,
+                  "observed": 0.2894736842105263
+                },
+                {
+                  "count": 39,
+                  "forecast": 0.5222222222222223,
+                  "observed": 0.46153846153846156
+                },
+                {
+                  "count": 37,
+                  "forecast": 0.7309644670050764,
+                  "observed": 0.7837837837837838
+                },
+                {
+                  "count": 40,
+                  "forecast": 0.8757396449704151,
+                  "observed": 0.825
+                }
+              ]
+            },
+            {
+              "name": "constant",
+              "count": 180,
+              "forecast": 0.5199999999999997,
+              "observed": 0.5277777777777778,
+              "brier": 0.2492888888888894,
+              "bands": [
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 180,
+                  "forecast": 0.5199999999999997,
+                  "observed": 0.5277777777777778
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                }
+              ]
+            }
+          ],
+          "evaluation": [
+            {
+              "name": "logit",
+              "count": 360,
+              "forecast": 0.5275823288886617,
+              "observed": 0.45,
+              "brier": 0.17563697002491915,
+              "bands": [
+                {
+                  "count": 71,
+                  "forecast": 0.12070411563463496,
+                  "observed": 0.08450704225352113
+                },
+                {
+                  "count": 64,
+                  "forecast": 0.3020732711722432,
+                  "observed": 0.1875
+                },
+                {
+                  "count": 60,
+                  "forecast": 0.48833729273905313,
+                  "observed": 0.4
+                },
+                {
+                  "count": 75,
+                  "forecast": 0.7190981401129889,
+                  "observed": 0.6
+                },
+                {
+                  "count": 90,
+                  "forecast": 0.8754928751335369,
+                  "observed": 0.8333333333333334
+                }
+              ]
+            },
+            {
+              "name": "constant",
+              "count": 360,
+              "forecast": 0.5200000000000023,
+              "observed": 0.45,
+              "brier": 0.2524000000000005,
+              "bands": [
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 360,
+                  "forecast": 0.5200000000000023,
+                  "observed": 0.45
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                }
+              ]
+            },
+            {
+              "name": "table",
+              "count": 360,
+              "forecast": 0.5380547464207767,
+              "observed": 0.45,
+              "brier": 0.1905604906561516,
+              "bands": [
+                {
+                  "count": 61,
+                  "forecast": 0.12352941176470568,
+                  "observed": 0.11475409836065574
+                },
+                {
+                  "count": 68,
+                  "forecast": 0.3315217391304347,
+                  "observed": 0.25
+                },
+                {
+                  "count": 75,
+                  "forecast": 0.5222222222222228,
+                  "observed": 0.29333333333333333
+                },
+                {
+                  "count": 84,
+                  "forecast": 0.7309644670050748,
+                  "observed": 0.6904761904761905
+                },
+                {
+                  "count": 72,
+                  "forecast": 0.8757396449704156,
+                  "observed": 0.8055555555555556
+                }
+              ]
+            }
+          ],
+          "brier": 0.17563697002491915
+        },
+        "release": "241812-v2",
+        "phase": "Live",
+        "version": 8,
+        "sites": [
+          "Bannu",
+          "Dadu",
+          "Gul",
+          "Jhelum",
+          "Kaghan"
+        ],
+        "reports": [
+          {
+            "station": "Bannu",
+            "kind": "MISS",
+            "revision": 1
+          },
+          {
+            "station": "Dadu",
+            "kind": "HIT",
+            "revision": 1,
+            "start": -1490,
+            "end": 10
+          },
+          {
+            "station": "Jhelum",
+            "kind": "HIT",
+            "revision": 1,
+            "start": -140,
+            "end": 1340
+          },
+          {
+            "station": "Kaghan",
+            "kind": "MISS",
+            "revision": 1
+          },
+          {
+            "station": "Gul",
+            "kind": "HIT",
+            "revision": 2,
+            "start": -1325,
+            "end": 1175
+          }
+        ]
+      },
+      "at": "2026-12-31T08:22:55.421Z"
+    },
+    {
+      "seq": 29,
+      "campaign": "meridian-241812",
+      "version": 9,
+      "actor": "director",
+      "key": "6ffa9b62-1e57-4837-bf79-d8b9e0f82ef9",
+      "command": {
+        "key": "6ffa9b62-1e57-4837-bf79-d8b9e0f82ef9",
+        "version": 8,
+        "action": "seal"
+      },
+      "snapshot": {
+        "world": {
+          "speed": 8,
+          "budget": 14,
+          "limit": 5,
+          "stations": [
+            {
+              "id": "Astore",
+              "x": -11,
+              "y": -17,
+              "zone": "W",
+              "cost": 2,
+              "clock": 40,
+              "cloud": 0,
+              "humidity": 65,
+              "wind": 9
+            },
+            {
+              "id": "Bannu",
+              "x": 6,
+              "y": -13,
+              "zone": "W",
+              "cost": 3,
+              "clock": -80,
+              "cloud": 4,
+              "humidity": 47,
+              "wind": 19
+            },
+            {
+              "id": "Chitral",
+              "x": 0,
+              "y": -10,
+              "zone": "C",
+              "cost": 4,
+              "clock": 160,
+              "cloud": 14,
+              "humidity": 45,
+              "wind": 10
+            },
+            {
+              "id": "Dadu",
+              "x": -6,
+              "y": -8,
+              "zone": "C",
+              "cost": 2,
+              "clock": 0,
+              "cloud": 30,
+              "humidity": 52,
+              "wind": 7
+            },
+            {
+              "id": "Eagle",
+              "x": 11,
+              "y": -5,
+              "zone": "W",
+              "cost": 5,
+              "clock": -30,
+              "cloud": 10,
+              "humidity": 50,
+              "wind": 2
+            },
+            {
+              "id": "Fateh",
+              "x": 5,
+              "y": -2,
+              "zone": "E",
+              "cost": 3,
+              "clock": 110,
+              "cloud": 38,
+              "humidity": 21,
+              "wind": 6
+            },
+            {
+              "id": "Gul",
+              "x": -1,
+              "y": 0,
+              "zone": "C",
+              "cost": 2,
+              "clock": 50,
+              "cloud": 35,
+              "humidity": 29,
+              "wind": 14
+            },
+            {
+              "id": "Haro",
+              "x": -7,
+              "y": 2,
+              "zone": "E",
+              "cost": 5,
+              "clock": -60,
+              "cloud": 63,
+              "humidity": 41,
+              "wind": 1
+            },
+            {
+              "id": "Indus",
+              "x": 10,
+              "y": 5,
+              "zone": "N",
+              "cost": 4,
+              "clock": 90,
+              "cloud": 61,
+              "humidity": 66,
+              "wind": 14
+            },
+            {
+              "id": "Jhelum",
+              "x": 4,
+              "y": 8,
+              "zone": "E",
+              "cost": 2,
+              "clock": 100,
+              "cloud": 73,
+              "humidity": 36,
+              "wind": 1
+            },
+            {
+              "id": "Kaghan",
+              "x": -2,
+              "y": 11,
+              "zone": "N",
+              "cost": 3,
+              "clock": -10,
+              "cloud": 0,
+              "humidity": 52,
+              "wind": 21
+            },
+            {
+              "id": "Loralai",
+              "x": -8,
+              "y": 15,
+              "zone": "N",
+              "cost": 2,
+              "clock": -70,
+              "cloud": 25,
+              "humidity": 62,
+              "wind": 17
+            }
+          ],
+          "hypotheses": [
+            {
+              "id": "H1",
+              "centre": -7,
+              "radius": 6,
+              "weight": 12
+            },
+            {
+              "id": "H2",
+              "centre": -5,
+              "radius": 9,
+              "weight": 16
+            },
+            {
+              "id": "H3",
+              "centre": -2,
+              "radius": 7,
+              "weight": 18
+            },
+            {
+              "id": "H4",
+              "centre": 0,
+              "radius": 10,
+              "weight": 22
+            },
+            {
+              "id": "H5",
+              "centre": 2,
+              "radius": 8,
+              "weight": 14
+            },
+            {
+              "id": "H6",
+              "centre": 6,
+              "radius": 7,
+              "weight": 11
+            },
+            {
+              "id": "H7",
+              "centre": 8,
+              "radius": 6,
+              "weight": 7
+            }
+          ]
+        },
+        "model": {
+          "version": "logit-2",
+          "selected": "logit",
+          "w": [
+            3.7715609986752536,
+            -5.097479102213751,
+            -1.167400205819812,
+            -1.1950393928934182
+          ],
+          "constant": 0.52,
+          "table": [
+            0.8757396449704142,
+            0.7309644670050761,
+            0.5222222222222223,
+            0.33152173913043476,
+            0.12352941176470589
+          ],
+          "features": [
+            "1",
+            "cloud/100",
+            "humidity/100",
+            "wind/25"
+          ],
+          "split": "1-75 fit 76-90 select 91-120 test",
+          "seed": "fixed file order",
+          "command": "npm run train",
+          "development": [
+            {
+              "name": "logit",
+              "count": 180,
+              "forecast": 0.5421536272056517,
+              "observed": 0.5277777777777778,
+              "brier": 0.17469247158173826,
+              "bands": [
+                {
+                  "count": 38,
+                  "forecast": 0.12828836110700048,
+                  "observed": 0.15789473684210525
+                },
+                {
+                  "count": 25,
+                  "forecast": 0.288456393778511,
+                  "observed": 0.36
+                },
+                {
+                  "count": 32,
+                  "forecast": 0.5024439366987785,
+                  "observed": 0.46875
+                },
+                {
+                  "count": 36,
+                  "forecast": 0.7170644870060694,
+                  "observed": 0.5833333333333334
+                },
+                {
+                  "count": 49,
+                  "forecast": 0.8899746494675336,
+                  "observed": 0.8979591836734694
+                }
+              ]
+            },
+            {
+              "name": "table",
+              "count": 180,
+              "forecast": 0.5458418252083892,
+              "observed": 0.5277777777777778,
+              "brier": 0.18543827383809258,
+              "bands": [
+                {
+                  "count": 26,
+                  "forecast": 0.12352941176470589,
+                  "observed": 0.15384615384615385
+                },
+                {
+                  "count": 38,
+                  "forecast": 0.331521739130435,
+                  "observed": 0.2894736842105263
+                },
+                {
+                  "count": 39,
+                  "forecast": 0.5222222222222223,
+                  "observed": 0.46153846153846156
+                },
+                {
+                  "count": 37,
+                  "forecast": 0.7309644670050764,
+                  "observed": 0.7837837837837838
+                },
+                {
+                  "count": 40,
+                  "forecast": 0.8757396449704151,
+                  "observed": 0.825
+                }
+              ]
+            },
+            {
+              "name": "constant",
+              "count": 180,
+              "forecast": 0.5199999999999997,
+              "observed": 0.5277777777777778,
+              "brier": 0.2492888888888894,
+              "bands": [
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 180,
+                  "forecast": 0.5199999999999997,
+                  "observed": 0.5277777777777778
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                }
+              ]
+            }
+          ],
+          "evaluation": [
+            {
+              "name": "logit",
+              "count": 360,
+              "forecast": 0.5275823288886617,
+              "observed": 0.45,
+              "brier": 0.17563697002491915,
+              "bands": [
+                {
+                  "count": 71,
+                  "forecast": 0.12070411563463496,
+                  "observed": 0.08450704225352113
+                },
+                {
+                  "count": 64,
+                  "forecast": 0.3020732711722432,
+                  "observed": 0.1875
+                },
+                {
+                  "count": 60,
+                  "forecast": 0.48833729273905313,
+                  "observed": 0.4
+                },
+                {
+                  "count": 75,
+                  "forecast": 0.7190981401129889,
+                  "observed": 0.6
+                },
+                {
+                  "count": 90,
+                  "forecast": 0.8754928751335369,
+                  "observed": 0.8333333333333334
+                }
+              ]
+            },
+            {
+              "name": "constant",
+              "count": 360,
+              "forecast": 0.5200000000000023,
+              "observed": 0.45,
+              "brier": 0.2524000000000005,
+              "bands": [
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 360,
+                  "forecast": 0.5200000000000023,
+                  "observed": 0.45
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                },
+                {
+                  "count": 0,
+                  "forecast": null,
+                  "observed": null
+                }
+              ]
+            },
+            {
+              "name": "table",
+              "count": 360,
+              "forecast": 0.5380547464207767,
+              "observed": 0.45,
+              "brier": 0.1905604906561516,
+              "bands": [
+                {
+                  "count": 61,
+                  "forecast": 0.12352941176470568,
+                  "observed": 0.11475409836065574
+                },
+                {
+                  "count": 68,
+                  "forecast": 0.3315217391304347,
+                  "observed": 0.25
+                },
+                {
+                  "count": 75,
+                  "forecast": 0.5222222222222228,
+                  "observed": 0.29333333333333333
+                },
+                {
+                  "count": 84,
+                  "forecast": 0.7309644670050748,
+                  "observed": 0.6904761904761905
+                },
+                {
+                  "count": 72,
+                  "forecast": 0.8757396449704156,
+                  "observed": 0.8055555555555556
+                }
+              ]
+            }
+          ],
+          "brier": 0.17563697002491915
+        },
+        "release": "241812-v2",
+        "phase": "Sealed",
+        "version": 9,
+        "sites": [
+          "Bannu",
+          "Dadu",
+          "Gul",
+          "Jhelum",
+          "Kaghan"
+        ],
+        "reports": [
+          {
+            "station": "Bannu",
+            "kind": "MISS",
+            "revision": 1
+          },
+          {
+            "station": "Dadu",
+            "kind": "HIT",
+            "revision": 1,
+            "start": -1490,
+            "end": 10
+          },
+          {
+            "station": "Jhelum",
+            "kind": "HIT",
+            "revision": 1,
+            "start": -140,
+            "end": 1340
+          },
+          {
+            "station": "Kaghan",
+            "kind": "MISS",
+            "revision": 1
+          },
+          {
+            "station": "Gul",
+            "kind": "HIT",
+            "revision": 2,
+            "start": -1325,
+            "end": 1175
+          }
+        ]
+      },
+      "at": "2026-12-31T08:22:55.426Z"
+    }
+  ]
+}
