@@ -38,7 +38,7 @@ jobs:
           repo="ghcr.io/${GITHUB_REPOSITORY,,}"
           docker pull "$repo:$sha"
           image=$(docker inspect --format='{{index .RepoDigests 0}}' "$repo:$sha")
-          gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n checks -p trivy.json
+          gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n checks -D "$RUNNER_TEMP/checks"
           scanned=$(jq -r .Metadata.ImageID trivy.json)
           actual=$(docker inspect --format='{{.Id}}' "$image")
           [[ "$actual" == "$scanned" || "${image#*@}" == "$scanned" ]]
