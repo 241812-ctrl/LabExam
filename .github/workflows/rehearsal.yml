@@ -1,0 +1,125 @@
+name: Hosted deployment rehearsal
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: Successful main Observatory run ID
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+  packages: read
+jobs:
+  resolve:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.source.outputs.sha }}
+      image: ${{ steps.source.outputs.image }}
+    steps:
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.run }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN" =~ ^[0-9]+$ ]]
+          api="repos/$GITHUB_REPOSITORY/actions/runs/$RUN"
+          gh api "$api" > run.json
+          jq -e '.path == ".github/workflows/release.yml" and .head_branch == "main" and .event == "push" and .conclusion == "success"' run.json
+          gh api "$api/jobs" | jq -e 'any(.jobs[]; .name == "publish" and .conclusion == "success")'
+          sha=$(jq -r .head_sha run.json)
+          repo="ghcr.io/${GITHUB_REPOSITORY,,}"
+          docker pull "$repo:$sha"
+          image=$(docker inspect --format='{{index .RepoDigests 0}}' "$repo:$sha")
+          gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n checks -p trivy.json
+          scanned=$(jq -r .Metadata.ImageID trivy.json)
+          actual=$(docker inspect --format='{{.Id}}' "$image")
+          [[ "$actual" == "$scanned" || "${image#*@}" == "$scanned" ]]
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "$sha $image" >> "$GITHUB_STEP_SUMMARY"
+  staging:
+    needs: resolve
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.resolve.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Rehearse isolated release
+        env:
+          IMAGE: ${{ needs.resolve.outputs.image }}
+          RELEASE_DIR: ${{ runner.temp }}/release
+        run: |
+          set -euo pipefail
+          mkdir -p "$RELEASE_DIR"
+          node scripts/setup.cjs
+          mv .env "$RELEASE_DIR/.env"
+          bash ops/release.sh
+          BASE_URL=http://127.0.0.1:18080 node --env-file=.env scripts/field.cjs data/meridian.json hosted-meridian
+          curl -fsS http://127.0.0.1:18080/health > health.json
+          jq -e '.publication.verdict == "H4" and .publication.version == 9' exports/hosted-meridian.json
+          echo "Ephemeral staging • $IMAGE • sealed Meridian v9 H4" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: staging-evidence
+          path: |
+            exports/hosted-meridian.json
+            health.json
+      - if: always()
+        run: docker compose -p umbra down
+  observatory:
+    needs: [resolve, staging]
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: observatory
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.resolve.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Rehearse isolated release
+        env:
+          IMAGE: ${{ needs.resolve.outputs.image }}
+          RELEASE_DIR: ${{ runner.temp }}/release
+        run: |
+          set -euo pipefail
+          mkdir -p "$RELEASE_DIR"
+          node scripts/setup.cjs
+          mv .env "$RELEASE_DIR/.env"
+          bash ops/release.sh
+          BASE_URL=http://127.0.0.1:18080 node --env-file=.env scripts/field.cjs data/meridian.json hosted-meridian
+          curl -fsS http://127.0.0.1:18080/health > health.json
+          jq -e '.publication.verdict == "H4" and .publication.version == 9' exports/hosted-meridian.json
+          echo "Ephemeral observatory • $IMAGE • sealed Meridian v9 H4" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: observatory-evidence
+          path: |
+            exports/hosted-meridian.json
+            health.json
+      - if: always()
+        run: docker compose -p umbra down
